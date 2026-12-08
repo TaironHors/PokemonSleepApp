@@ -45,10 +45,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: powershell
         run: |
+          $title = 'Pok' + [char]0x00E9 + "mon Sleep $env:GITHUB_REF_NAME"
           gh release create $env:GITHUB_REF_NAME `
             .\dist\PokemonSleep-Setup.exe `
             .\dist\PokemonSleep-Windows.zip `
-            --title "Pokémon Sleep $env:GITHUB_REF_NAME" `
+            --title $title `
             --generate-notes
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
