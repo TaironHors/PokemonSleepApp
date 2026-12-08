@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evolucionar Pokémon · Pokémon Sleep</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page narrow">
+    <a class="back-link" href="{{ url_for('index') }}">← Volver al inventario</a>
+    <header class="form-header">
+      <p class="eyebrow">MI INVENTARIO</p>
+      <h1>Evolucionar Pokémon</h1>
+      <p class="muted">Vas a actualizar el mismo registro, sin eliminar ni volver a añadir el ejemplar.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="panel evolve-panel">
+      <h2>{{ entry.pokemon }}{% if entry.variant %} · {{ entry.variant }}{% endif %}</h2>
+      {% if targets %}
+        <form method="post" action="{{ url_for('evolve_pokemon', pokemon_id=entry.id) }}">
+          <label>Nueva forma
+            <select name="target_catalog_id" required>
+              <option value="">Elige la evolución</option>
+              {% for target in targets %}
+                <option value="{{ target.id }}">{{ target.pokemon }}{% if target.variant %} — {{ target.variant }}{% endif %} · N.º {{ "%04d"|format(target.pokedex|int) }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <ul class="tiny evolve-effects">
+            <li>Se mantienen los ingredientes, nivel, naturaleza, sexo, energía, cinta y subhabilidades.</li>
+            <li>Se actualizan la especie, sus datos base y la habilidad principal.</li>
+            <li>Se registra una evolución y, si el nivel de habilidad estaba anotado, aumenta en 1.</li>
+            <li>Se borra la frecuencia actual observada para que no quede guardada la del Pokémon anterior.</li>
+          </ul>
+          <div class="form-actions">
+            <a class="button quiet" href="{{ url_for('index') }}">Cancelar</a>
+            <button class="button primary" type="submit" onclick="return confirm('¿Confirmas que evolucionaste este Pokémon en el juego?')">Confirmar evolución</button>
+          </div>
+        </form>
+      {% elif has_evolution_data and evolutions_remaining == "0" %}
+        <p class="muted">El catálogo no indica que esta forma pueda evolucionar más.</p>
+      {% elif has_evolution_data %}
+        <p class="muted">Pokéxperto indica que puede evolucionar, pero no se encontró una forma de destino válida en el catálogo. Actualiza el catálogo e inténtalo de nuevo.</p>
+      {% else %}
+        <p class="muted">No se pudieron consultar las evoluciones de esta ficha. Comprueba la conexión e inténtalo de nuevo más tarde.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

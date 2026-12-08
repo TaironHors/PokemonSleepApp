@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Sleep · Equipo para fragmentos de sueño</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="{{ url_for('index') }}">← Volver al inventario</a>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">EQUIPOS</p>
+        <h1>Fragmentos de sueño</h1>
+        <p class="muted">Una sugerencia de hasta cinco Pokémon de tu inventario para priorizar fragmentos.</p>
+      </div>
+      <div class="top-actions">
+        <a class="button secondary" href="{{ url_for('recipes') }}">Recetas e ingredientes</a>
+        <a class="button secondary" href="{{ url_for('snorlax_team') }}">Equipo para Snorlax</a>
+      </div>
+    </header>
+
+    {% if not recommendation.has_direct_skill and not recommendation.has_bonus_skill and recommendation.team %}
+      <div class="notice error">No se encontraron Pokémon con una habilidad principal o subhabilidad de fragmentos registrada. Se muestran los más rápidos como apoyo, no como una recomendación especializada.</div>
+    {% endif %}
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>Equipo sugerido</h2>
+          <p class="muted">{{ recommendation.team|length }} de 5 puestos · {{ recommendation.collection_size }} Pokémon registrados</p>
+        </div>
+      </div>
+      {% if recommendation.team %}
+        <div class="recommended-team-grid">
+          {% for entry in recommendation.team %}
+            <article class="recommended-pokemon">
+              {% if entry.pokemon_image %}<img class="recommended-pokemon-image" src="{{ url_for('static', filename=entry.pokemon_image) }}" alt="">{% endif %}
+              <div class="recommended-pokemon-info">
+                <h3>{{ entry.pokemon }}{% if entry.variant %} <span class="variant">{{ entry.variant }}</span>{% endif %}</h3>
+                <p class="tiny">Nv. {{ entry.level or "?" }} · {{ entry.specialty or "Especialidad sin registrar" }}</p>
+                {% if entry.main_skill %}<p class="tiny">{{ entry.main_skill }}{% if entry.main_skill_level %} · Nv. {{ entry.main_skill_level }}{% endif %}</p>{% endif %}
+                {% if entry.frequency_display %}<p class="tiny">Frecuencia estimada: {{ entry.frequency_display }}</p>{% endif %}
+                {% if entry.dream_shard_reasons %}
+                  <ul class="team-reasons">{% for reason in entry.dream_shard_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+                {% else %}
+                  <p class="tiny">Apoyo por su frecuencia; no tiene bonos de fragmentos registrados.</p>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        {% if recommendation.team|length < 5 %}
+          <p class="notice recipe-team-notice">Solo tienes {{ recommendation.team|length }} Pokémon registrados; añade más para completar los cinco puestos.</p>
+        {% endif %}
+      {% else %}
+        <div class="empty">
+          <div class="empty-icon">✦</div>
+          <h3>Aún no hay Pokémon en el inventario</h3>
+          <p class="muted">Añade tus Pokémon para recibir una recomendación.</p>
+          <a class="button primary" href="{{ url_for('new_pokemon') }}">Añadir Pokémon</a>
+        </div>
+      {% endif %}
+      <p class="tiny recipe-method">La prioridad usa la habilidad principal de fragmentos y su nivel, la subhabilidad Bonus Fragmentos de Sueño, activaciones, velocidad y la frecuencia estimada. Las activaciones son aleatorias: esto compara potenciales, no predice cuántos fragmentos obtendrás. No se modifican tus equipos ni se envía ningún Pokémon al profesor.</p>
+    </section>
+  </main>
+</body>
+</html>

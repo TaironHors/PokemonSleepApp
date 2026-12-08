@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if is_new %}Añadir Pokémon{% else %}Editar Pokémon{% endif %} · Pokémon Sleep</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page narrow">
+    <a class="back-link" href="{{ url_for('index') }}">← Volver al inventario</a>
+    <header class="form-header">
+      <p class="eyebrow">MI INVENTARIO</p>
+      <h1>{% if is_new %}Añadir Pokémon{% else %}Editar Pokémon{% endif %}</h1>
+      <p class="muted">Escribe el nombre o la variante y elige una sugerencia. Las opciones se ordenan por número de Pokédex.</p>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}<div class="notice {{ category }}">{{ message }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form class="panel pokemon-form" method="post" action="{% if is_new %}{{ url_for('create_pokemon') }}{% else %}{{ url_for('update_pokemon', pokemon_id=pokemon_id or entry.id) }}{% endif %}">
+      <section>
+        <h2>Identificación</h2>
+        <div class="grid two">
+          <label>Pokémon y variante *
+            <span class="pokemon-select-row">
+              <input id="catalog_search" list="catalog-options" autocomplete="off" placeholder="Escribe, por ejemplo, Pik…" value="{{ selected_catalog_label }}" required>
+              <img id="pokemon-preview" class="pokemon-preview" src="{% if entry.pokemon_image %}{{ url_for('static', filename=entry.pokemon_image) }}{% endif %}" alt="" {% if not entry.pokemon_image %}hidden{% endif %}>
+            </span>
+            <datalist id="catalog-options">
+              {% for species in catalog_entries %}
+                <option value="{{ species.pokemon }}{% if species.variant %} — {{ species.variant }}{% endif %} · N.º {{ "%04d"|format(species.pokedex|int) }}" data-entry-id="{{ species.id }}"></option>
+              {% endfor %}
+            </datalist>
+            <input type="hidden" id="catalog_entry_id" name="catalog_entry_id" value="{{ selected_catalog_id }}">
+          </label>
+          <label>N.º Pokédex<input name="pokedex" id="pokedex" value="{{ entry.pokedex }}" readonly></label>
+          <label>Nivel<input name="level" id="level" type="number" min="1" max="100" value="{{ entry.level }}"></label>
+          <label>Tipo<input name="pokemon_type" id="pokemon_type" value="{{ entry.pokemon_type }}" readonly></label>
+          <label>Tipo de sueño<input name="sleep_type" id="sleep_type" value="{{ entry.sleep_type }}" readonly></label>
+        </div>
+        <input type="hidden" name="pokemon" id="pokemon" value="{{ entry.pokemon }}">
+        <input type="hidden" name="variant" id="variant" value="{{ entry.variant }}">
+        <label class="shiny-toggle">
+          <input type="checkbox" name="is_shiny" value="1" {% if entry.is_shiny|int %}checked{% endif %}>
+          <span>Este Pokémon es shiny</span>
+        </label>
+        <label class="shiny-toggle">
+          <input type="checkbox" name="is_favorite" value="1" {% if entry.is_favorite|int %}checked{% endif %}>
+          <span>Lo marqué como favorito en el juego</span>
+        </label>
+        <p class="tiny" id="catalog-message">Si no aparece una variante, primero pulsa «Actualizar catálogo y variantes» en el inventario.</p>
+      </section>
+
+      {% if is_new %}
+        <section class="screenshot-import" aria-labelledby="screenshot-import-title">
+          <h2 id="screenshot-import-title">Rellenar con dos capturas</h2>
+          <p class="tiny">Selecciona la parte superior y la inferior de la ficha del Pokémon. La app analizará las imágenes en este ordenador y rellenará lo que consiga reconocer; revisa los datos antes de guardar. El motor y el modelo español vienen incluidos para leerlas sin internet. Las capturas no se guardan ni se envían a ningún servicio.</p>
+          <div class="grid two">
+            <label>Captura 1 · parte superior
+              <input id="screenshot_top" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+            </label>
+            <label>Captura 2 · parte inferior
+              <input id="screenshot_bottom" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+            </label>
+          </div>
+          <div class="screenshot-actions">
+            <button class="button secondary" id="scan-screenshots" type="button">Leer capturas y rellenar</button>
+            <span class="tiny" id="screenshot-message" role="status"></span>
+          </div>
+          <details class="tiny" id="recognized-text-details" hidden>
+            <summary>Texto detectado para revisar</summary>
+            <pre id="recognized-text"></pre>
+          </details>
+        </section>
+      {% endif %}
+
+      <section>
+        <h2>Datos base</h2>
+        <div class="grid two">
+          <label>Especialidad<input name="specialty" id="specialty" value="{{ entry.specialty }}" readonly></label>
+          <label>Baya<input name="berry" id="berry" value="{{ entry.berry }}" readonly></label>
+          <label>Frecuencia base<input id="frequency_display" value="{{ entry.frequency_display }}" readonly></label>
+          <input type="hidden" name="frequency" id="frequency" value="{{ entry.frequency }}">
+          <label>Frecuencia estimada según MiEquipo<input id="estimated_frequency" value="{{ entry.estimated_frequency_display or '—' }}" readonly></label>
+          <label>Frecuencia actual (la que ves en el juego)
+            <span class="duration-inputs">
+              <span><input name="current_frequency_hours" type="number" min="0" value="{{ entry.current_frequency_parts.hours }}" aria-label="Horas"><small>h</small></span>
+              <span><input name="current_frequency_minutes" type="number" min="0" max="59" value="{{ entry.current_frequency_parts.minutes }}" aria-label="Minutos"><small>min</small></span>
+              <span><input name="current_frequency_seconds" type="number" min="0" max="59" value="{{ entry.current_frequency_parts.seconds }}" aria-label="Segundos"><small>s</small></span>
+            </span>
+          </label>
+        </div>
+        <label class="energy-label">Energía del Pokémon
+          <span class="energy-control">
+            <input name="energy" id="energy" type="range" min="0" max="100" step="1" value="{{ entry.energy or '100' }}">
+            <output id="energy-value" for="energy">{{ entry.energy or 100 }}%</output>
+          </span>
+        </label>
+        <p class="tiny">La estimación replica la fórmula de tu hoja «MiEquipo»: nivel, naturaleza y Velocidad Ayuda S/M desbloqueadas. La energía y la cinta se registran aparte; la frecuencia que ves en el juego es el dato más exacto.</p>
+        <p class="tiny" id="possible-ingredients">Los ingredientes posibles aparecen al elegir una especie. Elige los de tu ejemplar en la siguiente sección.</p>
+        <p class="tiny" id="gender-ratio"></p>
+        <p class="tiny"><a id="source-link" href="#" target="_blank" rel="noreferrer" hidden>Ver ficha de Pokéxperto</a></p>
+      </section>
+
+      <section>
+        <h2>Ingredientes de este ejemplar</h2>
+        <div class="grid three">
+          <label>Ingrediente 1
+            <span class="ingredient-input-row">
+              <img id="ingredient-preview-1" class="ingredient-preview" alt="" hidden>
+              <input name="ingredient_1" list="ingredient-options" value="{{ entry.ingredient_1 }}">
+            </span>
+          </label>
+          <label>Ingrediente 2 (Nv. 30)
+            <span class="ingredient-input-row">
+              <img id="ingredient-preview-2" class="ingredient-preview" alt="" hidden>
+              <input name="ingredient_2" list="ingredient-options" value="{{ entry.ingredient_2 }}">
+            </span>
+          </label>
+          <label>Ingrediente 3 (Nv. 60)
+            <span class="ingredient-input-row">
+              <img id="ingredient-preview-3" class="ingredient-preview" alt="" hidden>
+              <input name="ingredient_3" list="ingredient-options" value="{{ entry.ingredient_3 }}">
+            </span>
+          </label>
+          <datalist id="ingredient-options"></datalist>
+        </div>
+        <p class="tiny">El primer ingrediente se completa automáticamente si Pokéxperto lo indica; puedes corregirlo. Confirma los ingredientes de Nv. 30 y 60 según tu ejemplar.</p>
+      </section>
+
+      <section>
+        <h2>Datos de la ficha del juego</h2>
+        <div class="grid three">
+          <label>Poder de ayuda (PA)
+            <input name="pokemon_power" type="number" min="0" max="1000000" value="{{ entry.pokemon_power }}">
+          </label>
+          <label>Puede llevar
+            <input name="carry_limit" type="number" min="0" max="200" value="{{ entry.carry_limit }}">
+          </label>
+          <label>Bayas por ayuda
+            <input name="berry_quantity" type="number" min="0" max="999" value="{{ entry.berry_quantity }}">
+          </label>
+          <label>Cantidad · ingrediente 1
+            <input name="ingredient_quantity_1" type="number" min="0" max="999" value="{{ entry.ingredient_quantity_1 }}">
+          </label>
+          <label>Cantidad · ingrediente 2
+            <input name="ingredient_quantity_2" type="number" min="0" max="999" value="{{ entry.ingredient_quantity_2 }}">
+          </label>
+          <label>Cantidad · ingrediente 3
+            <input name="ingredient_quantity_3" type="number" min="0" max="999" value="{{ entry.ingredient_quantity_3 }}">
+          </label>
+          <label>Caramelos
+            <input name="candy_count" type="number" min="0" max="1000000" value="{{ entry.candy_count }}">
+          </label>
+          <label>EXP para el siguiente nivel
+            <input name="experience_to_next" type="number" min="0" max="1000000" value="{{ entry.experience_to_next }}">
+          </label>
+          <label>Sueño compartido (minutos)
+            <input name="shared_sleep_minutes" type="number" min="0" max="1000000" value="{{ entry.shared_sleep_minutes }}">
+          </label>
+          <label>Fecha de encuentro
+            <input name="encounter_date" type="date" value="{{ entry.encounter_date }}">
+          </label>
+          <label>Lugar de encuentro
+            <input name="encounter_location" maxlength="100" value="{{ entry.encounter_location }}">
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Habilidades, naturaleza y sexo</h2>
+        <div class="grid two">
+          <label>Naturaleza<input name="nature" id="nature" list="nature-options" value="{{ entry.nature }}"></label>
+          <label>Habilidad principal<input name="main_skill" id="main_skill" value="{{ entry.main_skill }}" readonly></label>
+          <label>Nivel de habilidad principal<input name="main_skill_level" type="number" min="1" value="{{ entry.main_skill_level }}"></label>
+          <label class="full-width">Efecto de la habilidad principal
+            <textarea name="main_skill_description" rows="2" maxlength="1000">{{ entry.main_skill_description }}</textarea>
+          </label>
+          <label>Sexo de este ejemplar
+            <select name="gender">
+              <option value="" {% if not entry.gender %}selected{% endif %}>No lo sé</option>
+              <option value="Macho" {% if entry.gender == "Macho" %}selected{% endif %}>Macho</option>
+              <option value="Hembra" {% if entry.gender == "Hembra" %}selected{% endif %}>Hembra</option>
+              <option value="Sin género" {% if entry.gender == "Sin género" %}selected{% endif %}>Sin género</option>
+            </select>
+          </label>
+          <label>Cómo obtuviste esta forma
+            <select name="obtained_as" id="obtained_as" required>
+              <option value="captured" {% if entry.obtained_as == "captured" %}selected{% endif %}>Lo capturé ya en esta forma</option>
+              <option value="evolved" {% if entry.obtained_as == "evolved" %}selected{% endif %}>Lo evolucioné</option>
+              <option value="unknown" {% if entry.obtained_as not in ["captured", "evolved"] %}selected{% endif %}>No lo sé / venía de la importación</option>
+            </select>
+          </label>
+          <label>Veces que ha evolucionado (0–2)
+            <input name="evolution_count" id="evolution_count" type="number" min="0" max="2" value="{{ entry.evolution_count or '0' }}">
+          </label>
+        </div>
+        <p class="tiny" id="pre-evolution-status">Al elegir un Pokémon sin preevolución, la app dejará «Lo capturé ya en esta forma» seleccionado.</p>
+        <label class="shiny-toggle">
+          <input type="checkbox" name="nature_neutralized" value="1" {% if entry.nature_neutralized|int %}checked{% endif %}>
+          <span>He usado una Menta Neutra en este Pokémon</span>
+        </label>
+        <p class="tiny">La Menta Neutra elimina todos los efectos positivos y negativos de la naturaleza; no la cambia y no se puede deshacer.</p>
+        <div class="grid three subskills">
+          <label>Subhabilidad · Nv. 10<input class="subskill-input" name="subskill_10" list="subskill-options" value="{{ entry.subskill_10 }}"></label>
+          <label>Subhabilidad · Nv. 25<input class="subskill-input" name="subskill_25" list="subskill-options" value="{{ entry.subskill_25 }}"></label>
+          <label>Subhabilidad · Nv. 50<input class="subskill-input" name="subskill_50" list="subskill-options" value="{{ entry.subskill_50 }}"></label>
+          <label>Subhabilidad · Nv. 70<input class="subskill-input" name="subskill_70" list="subskill-options" value="{{ entry.subskill_70 }}"></label>
+          <label>Subhabilidad · Nv. 80<input class="subskill-input" name="subskill_80" list="subskill-options" value="{{ entry.subskill_80 }}"></label>
+          <datalist id="nature-options">
+            {% for nature in ["Huraña", "Firme", "Pícara", "Audaz", "Osada", "Agitada", "Floja", "Plácida", "Modesta", "Afable", "Alocada", "Mansa", "Serena", "Amable", "Cauta", "Grosera", "Miedosa", "Activa", "Alegre", "Ingenua", "Tímida", "Fuerte", "Dócil", "Rara", "Seria"] %}
+              <option value="{{ nature }}">
+            {% endfor %}
+          </datalist>
+          <datalist id="subskill-options">
+            <option value="Activación S">
+            <option value="Activación M">
+            <option value="Bonus Ayuda">
+            <option value="Bonus EXP de Estudio">
+            <option value="Bonus EXP al Dormir">
+            <option value="Bonus Fragmentos Sueños">
+            <option value="Bonus Recupera Energía">
+            <option value="Busca Bayas S">
+            <option value="Inventario S">
+            <option value="Inventario M">
+            <option value="Inventario L">
+            <option value="Más Ingredientes S">
+            <option value="Más Ingredientes M">
+            <option value="Nivel Habilidad S">
+            <option value="Nivel Habilidad M">
+            <option value="Revitalizante S">
+            <option value="Revitalizante M">
+            <option value="Velocidad Ayuda S">
+            <option value="Velocidad Ayuda M">
+          </datalist>
+        </div>
+        <p class="tiny">Color del recuadro: gris = común, azul = rara y dorado = muy rara.</p>
+        <p class="tiny">La frecuencia usa las subhabilidades de velocidad ya desbloqueadas. La valoración considera las subhabilidades registradas, aunque estén bloqueadas por nivel.</p>
+      </section>
+      <section>
+        <h2>Cinta Buenas Noches</h2>
+        <p class="muted">Elige el dibujo que ves en el perfil del Pokémon. La cinta mejora la frecuencia desde el nivel 2; la app averigua automáticamente cuántas evoluciones le quedan.</p>
+        <div class="ribbon-options" role="radiogroup" aria-label="Nivel de la Cinta Buenas Noches">
+          <label class="ribbon-choice">
+            <input type="radio" name="ribbon_level" value="0" {% if not entry.ribbon_level or entry.ribbon_level == "0" %}checked{% endif %}>
+            <span>Sin cinta</span>
+          </label>
+          {% for level in range(1, 5) %}
+            <label class="ribbon-choice">
+              <input type="radio" name="ribbon_level" value="{{ level }}" {% if entry.ribbon_level|string == level|string %}checked{% endif %}>
+              {% set ribbon_image = asset_path("ribbons", "ribbon-" ~ level) %}
+              {% if ribbon_image %}
+                <img src="{{ url_for('static', filename=ribbon_image) }}" alt="Cinta nivel {{ level }}" title="Cinta nivel {{ level }}">
+              {% else %}
+                <span class="ribbon-placeholder" aria-label="Cinta nivel {{ level }}" title="Cinta nivel {{ level }}">✦</span>
+              {% endif %}
+              <span>Nv. {{ level }} · {{ [0, 200, 500, 1000, 2000][level] }} h</span>
+            </label>
+          {% endfor %}
+        </div>
+        <p class="tiny">Los niveles 2 y 3 comparten el bonus de frecuencia; el nivel 4 lo aumenta. La fórmula de «MiEquipo» usada en la estimación no incluye ese bonus.</p>
+        <input type="hidden" name="evolutions_remaining" id="evolutions_remaining" value="{{ entry.evolutions_remaining }}">
+        <p class="tiny" id="evolution-status">Las evoluciones restantes se consultan automáticamente al elegir el Pokémon.</p>
+      </section>
+      <div class="form-actions">
+        <a class="button quiet" href="{{ url_for('index') }}">Cancelar</a>
+        <button class="button primary" type="submit">Guardar Pokémon</button>
+      </div>
+    </form>
+  </main>
+  {% if is_new %}
+    <script src="{{ url_for('static', filename='vendor/tesseract/tesseract.min.js') }}"></script>
+  {% endif %}
+  <script>
+    const catalogSearch = document.getElementById("catalog_search");
+    const catalogId = document.getElementById("catalog_entry_id");
+    const catalogOptions = Array.from(
+      document.querySelectorAll("#catalog-options option")
+    );
+    const catalogIdsByLabel = new Map(
+      catalogOptions.map((option) => [option.value, option.dataset.entryId])
+    );
+    const catalogMessage = document.getElementById("catalog-message");
+    const levelInput = document.getElementById("level");
+    const baseFrequencyInput = document.getElementById("frequency");
+    const estimatedFrequency = document.getElementById("estimated_frequency");
+    const natureInput = document.getElementById("nature");
+    const natureNeutralizedCheckbox = document.querySelector(
+      '[name="nature_neutralized"]'
+    );
+    const screenshotScanButton = document.getElementById("scan-screenshots");
+    const screenshotMessage = document.getElementById("screenshot-message");
+    const recognizedTextDetails = document.getElementById("recognized-text-details");
+    const recognizedText = document.getElementById("recognized-text");
+    const energyInput = document.getElementById("energy");
+    const energyValue = document.getElementById("energy-value");
+    const evolutionInput = document.getElementById("evolutions_remaining");
+    const evolutionStatus = document.getElementById("evolution-status");
+    const pokemonPreview = document.getElementById("pokemon-preview");
+    const shinyCheckbox = document.querySelector('[name="is_shiny"]');
+    const ingredientInputs = [1, 2, 3].map((number) =>
+      document.querySelector(`[name="ingredient_${number}"]`)
+    );
+    const ingredientPreviews = [1, 2, 3].map((number) =>
+      document.getElementById(`ingredient-preview-${number}`)
+    );
+    const isNewRecord = {{ "true" if is_new else "false" }};
+    let ingredientImageUrls = {};
+    let normalPokemonImageUrl = "";
+    let shinyPokemonImageUrl = "";
+    let automaticIngredient1 = "";
+    let loadedCatalogId = "";
+    const natureFactors = new Map([
+      ["hurana", 0.9], ["firme", 0.9], ["picara", 0.9], ["audaz", 0.9],
+      ["osada", 1.075], ["modesta", 1.075], ["serena", 1.075],
+      ["miedosa", 1.075], ["lonely", 0.9], ["adamant", 0.9],
+      ["naughty", 0.9], ["brave", 0.9], ["bold", 1.075],
+      ["modest", 1.075], ["calm", 1.075], ["timid", 1.075]
+    ]);
+    const subskillRarities = new Map([
+      ["activacions", "common"], ["inventarios", "common"],
+      ["masingredientess", "common"], ["revitalizantes", "common"],
+      ["velocidadayudas", "common"], ["activacionm", "rare"],
+      ["inventariom", "rare"], ["inventariol", "rare"],
+      ["masingredientesm", "rare"], ["nivelhabilidads", "rare"],
+      ["revitalizantem", "rare"], ["velocidadayudam", "rare"],
+      ["bonusayuda", "very-rare"], ["bonusexpdeestudio", "very-rare"],
+      ["bonusexpaldormir", "very-rare"], ["bonusfragmentossuenos", "very-rare"],
+      ["bonusrecuperaenergia", "very-rare"], ["buscabayass", "very-rare"],
+      ["nivelhabilidadm", "very-rare"]
+    ]);
+    const subskillInputs = Array.from(
+      document.querySelectorAll(".subskill-input")
+    );
+    const baseFields = {
+      pokedex: "pokedex",
+      pokemon_type: "pokemon_type",
+      sleep_type: "sleep_type",
+      specialty: "specialty",
+      berry: "berry",
+      frequency: "base_frequency",
+      main_skill: "main_skill"
+    };
+
+    function normalizeText(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function formatDuration(seconds) {
+      const total = Math.max(0, Math.round(seconds));
+      const hours = Math.floor(total / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      const remainder = total % 60;
+      return [hours, minutes, remainder]
+        .map((part) => String(part).padStart(2, "0"))
+        .join(":");
+    }
+
+    function updateIngredientPreviews() {
+      ingredientInputs.forEach((input, index) => {
+        const image = ingredientPreviews[index];
+        const imageUrl = ingredientImageUrls[input.value] || "";
+        image.hidden = !imageUrl;
+        if (imageUrl) {
+          image.src = imageUrl;
+          image.alt = input.value;
+        }
+      });
+    }
+
+    function updatePokemonPreview() {
+      const imageUrl = shinyCheckbox.checked
+        ? shinyPokemonImageUrl
+        : normalPokemonImageUrl;
+      pokemonPreview.hidden = !imageUrl;
+      if (imageUrl) pokemonPreview.src = imageUrl;
+    }
+
+    async function loadShinyImage(entryId) {
+      catalogMessage.textContent = "Descargando la imagen shiny…";
+      try {
+        const response = await fetch(`/api/catalog-entry/${entryId}?shiny=1`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "No se pudo cargar la imagen shiny.");
+        if (catalogId.value !== entryId) return;
+        shinyPokemonImageUrl = data.shiny_image_url || "";
+        updatePokemonPreview();
+        catalogMessage.textContent = data.shiny_image_error
+          || (shinyPokemonImageUrl
+            ? "Imagen shiny guardada en este equipo."
+            : "No se encontró una imagen shiny para esta variante.");
+      } catch (error) {
+        catalogMessage.textContent = error.message;
+      }
+    }
+
+    function updateEstimatedFrequency() {
+      const base = Number(baseFrequencyInput.value);
+      const level = Number(levelInput.value);
+      const energy = Number(energyInput.value);
+      energyValue.value = `${energy}%`;
+      if (!Number.isFinite(base) || base <= 0 || !Number.isInteger(level) || level < 1 || level > 100) {
+        estimatedFrequency.value = "—";
+        return;
+      }
+
+      const normalizedNature = normalizeText(natureInput.value);
+      const natureFactor = natureNeutralizedCheckbox.checked
+        ? 1
+        : natureFactors.get(normalizedNature) || 1;
+      let estimate = base * (1 - (level - 1) * 0.002008) * natureFactor;
+      for (const unlockLevel of [10, 25, 50, 70, 80]) {
+        if (level < unlockLevel) continue;
+        const skill = normalizeText(
+          document.querySelector(`[name="subskill_${unlockLevel}"]`).value
+        );
+        if (["velocidadayudas", "helpingspeeds", "ayudas"].includes(skill)) {
+          estimate *= 0.93;
+        } else if (["velocidadayudam", "helpingspeedm", "ayudam"].includes(skill)) {
+          estimate *= 0.86;
+        }
+      }
+      estimatedFrequency.value = formatDuration(Math.round(estimate));
+    }
+
+    async function loadCatalogEntry(entryId) {
+      catalogMessage.textContent = "Cargando los datos base…";
+      evolutionInput.value = "";
+      updateEstimatedFrequency();
+      try {
+        const response = await fetch(`/api/catalog-entry/${entryId}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "No se pudo cargar la ficha.");
+        if (catalogId.value !== entryId) return;
+        document.getElementById("pokemon").value = data.pokemon;
+        document.getElementById("variant").value = data.variant;
+        for (const [field, catalogField] of Object.entries(baseFields)) {
+          const value = data[catalogField] || "";
+          if (field === "frequency") {
+            document.getElementById(field).value = value;
+            document.getElementById("frequency_display").value =
+              formatDuration(value);
+          } else {
+            document.getElementById(field).value = value;
+          }
+        }
+        normalPokemonImageUrl = data.pokemon_image_url || "";
+        shinyPokemonImageUrl = data.shiny_image_url || "";
+        updatePokemonPreview();
+        evolutionInput.value = data.evolutions_remaining ?? "";
+        const preEvolutionStatus = document.getElementById("pre-evolution-status");
+        if (data.has_prevolution === 0) {
+          if (isNewRecord) {
+            document.getElementById("obtained_as").value = "captured";
+            document.getElementById("evolution_count").value = "0";
+          }
+          preEvolutionStatus.textContent =
+            "Esta especie no tiene preevolución. «Lo capturé ya en esta forma» está seleccionado.";
+        } else if (data.has_prevolution === 1) {
+          preEvolutionStatus.textContent =
+            "Esta especie tiene una preevolución; indica si la capturaste así o llegaste a esta forma evolucionando.";
+        } else {
+          preEvolutionStatus.textContent =
+            "No se pudo determinar si esta especie tiene una preevolución; revisa el origen manualmente.";
+        }
+        if (data.evolutions_remaining === null || data.evolutions_remaining === "") {
+          evolutionStatus.textContent = "No se pudieron leer las evoluciones de esta ficha.";
+        } else if (Number(data.evolutions_remaining) === 0) {
+          evolutionStatus.textContent = "Este Pokémon no puede evolucionar más.";
+        } else {
+          evolutionStatus.textContent =
+            `A este Pokémon le quedan ${data.evolutions_remaining} evoluciones posibles.`;
+        }
+        updateEstimatedFrequency();
+        document.getElementById("gender-ratio").textContent = data.gender_ratio
+          ? `Probabilidad de sexo de la especie: ${data.gender_ratio}`
+          : "No se pudo obtener la proporción de sexo de esta especie.";
+        const ingredients = data.possible_ingredients || [];
+        ingredientImageUrls = data.ingredient_image_urls || {};
+        document.getElementById("possible-ingredients").textContent = ingredients.length
+          ? `Ingredientes posibles según Pokéxperto: ${ingredients.join(", ")}. Selecciona la combinación de tu ejemplar abajo.`
+          : "Pokéxperto no indica ingredientes para esta entrada.";
+        document.getElementById("ingredient-options").replaceChildren(
+          ...ingredients.map((name) => {
+            const option = document.createElement("option");
+            option.value = name;
+            return option;
+          })
+        );
+        if (isNewRecord) {
+          const firstIngredient = ingredients[0] || "";
+          if (!ingredientInputs[0].value
+              || ingredientInputs[0].value === automaticIngredient1) {
+            ingredientInputs[0].value = firstIngredient;
+          }
+          automaticIngredient1 = firstIngredient;
+        }
+        updateIngredientPreviews();
+        const source = document.getElementById("source-link");
+        source.href = data.source_url;
+        source.hidden = !data.source_url;
+        if (shinyCheckbox.checked) {
+          await loadShinyImage(entryId);
+        } else {
+          catalogMessage.textContent = data.enrichment_warning || "Ficha cargada.";
+        }
+      } catch (error) {
+        catalogMessage.textContent = error.message;
+      }
+    }
+
+    async function scanScreenshots() {
+      const topScreenshot = document.getElementById("screenshot_top").files[0];
+      const bottomScreenshot = document.getElementById("screenshot_bottom").files[0];
+      if (!topScreenshot || !bottomScreenshot) {
+        screenshotMessage.textContent = "Selecciona las dos capturas.";
+        return;
+      }
+      if (topScreenshot.size > 10 * 1024 * 1024
+          || bottomScreenshot.size > 10 * 1024 * 1024) {
+        screenshotMessage.textContent = "Cada captura debe ocupar como máximo 10 MB.";
+        return;
+      }
+
+      screenshotScanButton.disabled = true;
+      screenshotMessage.textContent = "Preparando el lector local de capturas…";
+      recognizedTextDetails.hidden = true;
+      let worker;
+      try {
+        const ocrRoot = {{ url_for('static', filename='vendor/tesseract/')|tojson }};
+        worker = await Tesseract.createWorker("spa", 1, {
+          workerPath: `${ocrRoot}worker.min.js`,
+          langPath: `${ocrRoot}lang`,
+          corePath: ocrRoot,
+          logger: (progress) => {
+            const percent = Number.isFinite(progress.progress)
+              ? ` ${Math.round(progress.progress * 100)}%`
+              : "";
+            screenshotMessage.textContent =
+              `Leyendo las capturas en este ordenador: ${progress.status}${percent}`;
+          }
+        });
+        const recognizedLines = [];
+        for (const screenshot of [topScreenshot, bottomScreenshot]) {
+          const result = await worker.recognize(screenshot);
+          recognizedLines.push(
+            ...result.data.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+          );
+        }
+        if (!recognizedLines.length) {
+          throw new Error("No pude leer texto. Prueba con capturas más nítidas y completas.");
+        }
+        const response = await fetch("/api/pokemon/parse-screenshot-text", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ recognized_text: recognizedLines })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "No se pudieron interpretar los datos.");
+
+        if (data.fields.catalog_entry_id) {
+          const option = catalogOptions.find(
+            (item) => item.dataset.entryId === String(data.fields.catalog_entry_id)
+          );
+          if (option) {
+            catalogSearch.value = option.value;
+            catalogId.value = option.dataset.entryId;
+            loadedCatalogId = option.dataset.entryId;
+            await loadCatalogEntry(option.dataset.entryId);
+            catalogSearch.setCustomValidity("");
+          }
+        }
+
+        const fields = data.fields;
+        const simpleInputs = [
+          "level", "nature", "main_skill", "main_skill_level",
+          "main_skill_description", "pokemon_power", "carry_limit",
+          "berry_quantity", "ingredient_quantity_1", "ingredient_quantity_2",
+          "ingredient_quantity_3", "candy_count", "experience_to_next",
+          "encounter_date", "encounter_location", "shared_sleep_minutes",
+          "ingredient_1", "ingredient_2", "ingredient_3",
+          "subskill_10", "subskill_25", "subskill_50", "subskill_70",
+          "subskill_80", "energy"
+        ];
+        for (const field of simpleInputs) {
+          const input = document.querySelector(`[name="${field}"]`);
+          if (input && fields[field] !== undefined) input.value = fields[field];
+        }
+        if (fields.gender) {
+          document.querySelector('[name="gender"]').value = fields.gender;
+        }
+        if (fields.is_shiny !== undefined) {
+          shinyCheckbox.checked = fields.is_shiny;
+          updatePokemonPreview();
+          if (fields.is_shiny && catalogId.value) {
+            await loadShinyImage(catalogId.value);
+          }
+        }
+        if (fields.is_favorite !== undefined) {
+          document.querySelector('[name="is_favorite"]').checked =
+            fields.is_favorite;
+        }
+        if (fields.current_frequency_hours !== undefined) {
+          document.querySelector('[name="current_frequency_hours"]').value =
+            fields.current_frequency_hours;
+          document.querySelector('[name="current_frequency_minutes"]').value =
+            fields.current_frequency_minutes;
+          document.querySelector('[name="current_frequency_seconds"]').value =
+            fields.current_frequency_seconds;
+        }
+
+        for (const input of ingredientInputs) {
+          input.dispatchEvent(new Event("input"));
+        }
+        for (const input of subskillInputs) {
+          input.dispatchEvent(new Event("input"));
+        }
+        natureInput.dispatchEvent(new Event("input"));
+        energyInput.dispatchEvent(new Event("input"));
+        levelInput.dispatchEvent(new Event("input"));
+        recognizedText.textContent = recognizedLines.join("\n");
+        recognizedTextDetails.hidden = !recognizedLines.length;
+        const filledCount = Object.keys(fields).filter(
+          (field) => field !== "catalog_label" && field !== "catalog_entry_id"
+        ).length;
+        screenshotMessage.textContent =
+          `He completado ${filledCount} dato(s) reconocido(s). Revísalos antes de guardar.`;
+      } catch (error) {
+        screenshotMessage.textContent = error.message;
+      } finally {
+        screenshotScanButton.disabled = false;
+        if (worker) await worker.terminate();
+      }
+    }
+
+    function chooseCatalogEntry() {
+      const entryId = catalogIdsByLabel.get(catalogSearch.value) || "";
+      catalogId.value = entryId;
+      catalogSearch.setCustomValidity(
+        entryId || !catalogSearch.value
+          ? ""
+          : "Elige una de las sugerencias del catálogo."
+      );
+      if (!entryId) {
+        loadedCatalogId = "";
+        catalogMessage.textContent = catalogSearch.value
+          ? "Elige una de las sugerencias para seleccionar la especie y su variante."
+          : "Escribe el nombre o la variante; por ejemplo, Pik para ver Pikachu.";
+        return;
+      }
+      if (entryId !== loadedCatalogId) {
+        loadedCatalogId = entryId;
+        loadCatalogEntry(entryId);
+      }
+    }
+
+    catalogSearch.addEventListener("input", chooseCatalogEntry);
+    catalogSearch.addEventListener("change", chooseCatalogEntry);
+    shinyCheckbox.addEventListener("change", () => {
+      updatePokemonPreview();
+      if (shinyCheckbox.checked && catalogId.value) {
+        loadShinyImage(catalogId.value);
+      }
+    });
+    levelInput.addEventListener("input", updateEstimatedFrequency);
+    energyInput.addEventListener("input", updateEstimatedFrequency);
+    natureInput.addEventListener("input", updateEstimatedFrequency);
+    natureNeutralizedCheckbox.addEventListener("change", updateEstimatedFrequency);
+    for (const input of ingredientInputs) {
+      input.addEventListener("input", updateIngredientPreviews);
+    }
+    function updateSubskillRarity(input) {
+      input.classList.remove("rarity-common", "rarity-rare", "rarity-very-rare");
+      const rarity = subskillRarities.get(normalizeText(input.value));
+      if (rarity) input.classList.add(`rarity-${rarity}`);
+      input.title = rarity === "common" ? "Común"
+        : rarity === "rare" ? "Rara"
+          : rarity === "very-rare" ? "Muy rara" : "";
+    }
+    for (const input of subskillInputs) {
+      input.addEventListener("input", updateEstimatedFrequency);
+      input.addEventListener("input", () => updateSubskillRarity(input));
+      updateSubskillRarity(input);
+    }
+    if (screenshotScanButton) {
+      screenshotScanButton.addEventListener("click", scanScreenshots);
+    }
+    document.querySelector(".pokemon-form").addEventListener("submit", (event) => {
+      chooseCatalogEntry();
+      if (!catalogId.value) {
+        event.preventDefault();
+        catalogSearch.reportValidity();
+      }
+    });
+
+    if (catalogSearch.value) {
+      chooseCatalogEntry();
+    }
+    updateEstimatedFrequency();
+  </script>
+</body>
+</html>

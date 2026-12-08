@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light;
+  --ink: #20283e;
+  --muted: #788198;
+  --line: #e8ebf3;
+  --surface: #ffffff;
+  --canvas: #f5f6fb;
+  --purple: #6a54d9;
+  --purple-dark: #5140b8;
+  --mint: #eaf8f1;
+  --red: #c8515e;
+  font-family: "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+.page { max-width: 1180px; margin: 0 auto; padding: 46px 28px 30px; }
+.page.narrow { max-width: 900px; }
+.topbar, .list-heading, .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.top-actions { display: flex; align-items: center; gap: 9px; }
+.topbar { margin-bottom: 26px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 7px; font: 700 34px/1.2 "Segoe UI", sans-serif; letter-spacing: -1px; }
+h2 { margin-bottom: 6px; font: 600 18px "Segoe UI", sans-serif; }
+h3 { margin-bottom: 7px; font: 600 18px "Segoe UI", sans-serif; }
+.eyebrow { margin-bottom: 8px; color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: 1.7px; }
+.muted { color: var(--muted); line-height: 1.5; }
+.tiny { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+.panel { margin-bottom: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 5px 20px #2c37610a; }
+.import-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: linear-gradient(110deg, #fff, #f8f6ff); }
+.import-panel p { margin-bottom: 4px; }
+.import-form, .search { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.catalog-actions { display: flex; align-items: flex-end; flex-direction: column; gap: 10px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 9px 15px; border: 1px solid transparent; border-radius: 9px; font: 600 14px "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; transition: .15s ease; }
+.button:hover { transform: translateY(-1px); }
+.primary { color: white; background: var(--purple); }
+.primary:hover { background: var(--purple-dark); }
+.secondary { color: var(--ink); border-color: var(--line); background: white; }
+.quiet { color: #5e6680; border-color: transparent; background: #f4f5f9; }
+.danger { color: var(--red); border-color: #f1d8dc; background: #fff8f8; }
+.small { min-height: 32px; padding: 6px 10px; font-size: 12px; }
+input { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #dfe3ed; border-radius: 8px; outline: none; color: var(--ink); background: white; font: 14px "Segoe UI", sans-serif; }
+input:focus { border-color: #9a8fe9; box-shadow: 0 0 0 3px #6a54d91a; }
+textarea { width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #dfe3ed; border-radius: 8px; color: var(--ink); background: white; font: 14px/1.5 "Segoe UI", sans-serif; resize: vertical; }
+textarea:focus { border-color: #9a8fe9; outline: none; box-shadow: 0 0 0 3px #6a54d91a; }
+input[type="range"] { width: 100%; min-height: auto; padding: 0; border: 0; accent-color: var(--purple); box-shadow: none; }
+select { width: 100%; min-height: 42px; margin-top: 7px; padding: 9px 12px; border: 1px solid #dfe3ed; border-radius: 8px; color: var(--ink); background: white; font: 14px "Segoe UI", sans-serif; }
+select:focus { border-color: #9a8fe9; outline: none; box-shadow: 0 0 0 3px #6a54d91a; }
+.search input { width: 230px; }
+.list-heading { align-items: flex-start; margin-bottom: 19px; }
+.list-heading p { margin-bottom: 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 12px 10px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+td { padding: 14px 10px; border-top: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+td:first-child { min-width: 175px; }
+td:nth-child(4), td:nth-child(5) { min-width: 145px; }
+.variant { display: table; margin-top: 4px; padding: 3px 7px; border-radius: 20px; color: #5c4bc5; background: #f0edff; font-size: 11px; font-weight: 600; }
+.shiny-badge { display: inline-block; margin-top: 4px; padding: 3px 7px; border-radius: 20px; color: #8a5b0a; background: #fff2ca; font-size: 11px; font-weight: 700; }
+.score-badge { display: inline-block; padding: 5px 8px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.score-high { color: #216743; background: #eaf8f1; }
+.score-medium { color: #755408; background: #fff5d9; }
+.score-low { color: #9f3746; background: #fff0f1; }
+.rating-details { min-width: 180px; margin-top: 6px; color: #5e6680; font-size: 12px; }
+.rating-details summary { color: var(--purple); cursor: pointer; font-weight: 600; }
+.rating-details p { margin: 6px 0; }
+.rating-details ul { padding-left: 17px; margin: 6px 0; }
+.rating-warnings { color: #8c5a17; }
+.rating-factors { list-style: none; padding: 0 !important; }
+.rating-factor { margin: 5px 0; padding: 7px 9px; border-left: 3px solid #aeb5c2; border-radius: 5px; background: #f5f6f8; }
+.rating-factor strong { color: #394157; }
+.rating-factor.good { border-color: #3a9b69; background: #edf8f1; }
+.rating-factor.bad { border-color: #d35d65; background: #fff0f1; }
+.rating-factor.missing { border-color: #c28a24; background: #fff8e6; }
+.rating-factor.neutral { border-color: #8b96aa; background: #f5f6f8; }
+.recommendation { display: block; min-width: 165px; }
+.recommendation.candidate { color: #9f3746; }
+.recommendation.keep { color: #216743; }
+.pokemon-name-cell { display: flex; align-items: center; gap: 9px; }
+.pokemon-thumb { width: 42px; height: 42px; flex: 0 0 42px; object-fit: contain; }
+.gender-symbol { display: inline-block; margin-left: 5px; font-size: 15px; font-weight: 700; }
+.gender-male { color: #397cc1; }
+.gender-female { color: #c34c80; }
+.gender-unknown { color: var(--muted); }
+.ingredient-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.ingredient-chip { display: inline-flex; align-items: center; gap: 4px; }
+.ingredient-chip img { width: 24px; height: 24px; object-fit: contain; }
+.ingredient-stock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
+.ingredient-stock { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px; border: 1px solid var(--line); border-radius: 10px; }
+.ingredient-stock-name { display: flex; align-items: center; gap: 7px; }
+.ingredient-stock-name img { width: 32px; height: 32px; object-fit: contain; }
+.ingredient-stock input { width: 92px; min-height: 36px; padding: 7px; }
+.recipe-filters { display: flex; align-items: flex-end; gap: 9px; }
+.recipe-filters label { min-width: 135px; }
+.recipe-filters select { margin-top: 5px; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.recipe-card { padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.recipe-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.recipe-card h3 { margin: 4px 0; font-size: 16px; }
+.recipe-title { display: flex; align-items: center; gap: 9px; }
+.recipe-title img { width: 52px; height: 52px; object-fit: contain; }
+.recipe-category { color: var(--purple); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+.recipe-status { display: inline-block; flex: 0 0 auto; padding: 5px 8px; border-radius: 14px; font-size: 11px; font-weight: 700; }
+.recipe-status.ready { color: #216743; background: var(--mint); }
+.recipe-status.shortage { color: #9f3746; background: #fff0f1; }
+.recipe-status.unknown { color: #755408; background: #fff5d9; }
+.recipe-meta { margin: 7px 0 12px; color: var(--muted); font-size: 12px; }
+.recipe-ingredients { display: grid; gap: 9px; }
+.recipe-ingredient { display: flex; align-items: center; gap: 8px; }
+.recipe-ingredient img { width: 34px; height: 34px; object-fit: contain; }
+.recipe-ingredient small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.recipe-ingredient .ingredient-shortage { color: var(--red); }
+.recipe-progress { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 13px; margin-top: 13px; border-top: 1px solid var(--line); }
+.recipe-level-input { flex: 0 0 145px; }
+.recipe-level-input input { width: 100%; min-height: 36px; margin-top: 5px; }
+.recipe-team-link { margin-top: 14px; }
+.discovered-toggle { display: flex; align-items: center; gap: 7px; }
+.discovered-toggle input { width: auto; min-height: auto; margin: 0; accent-color: var(--purple); }
+.recipe-team-header { display: flex; align-items: center; gap: 20px; margin-bottom: 22px; }
+.recipe-team-header h1 { margin-bottom: 7px; }
+.recipe-team-image { width: 104px; height: 104px; object-fit: contain; }
+.recipe-targets { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 14px; }
+.meal-count-form { display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; }
+.meal-count-form label { max-width: 360px; flex: 1; }
+.meal-count-form input { margin-top: 6px; }
+.recipe-team-notice { margin: 16px 0 0; }
+.recommended-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.recommended-pokemon { display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.recommended-pokemon-image { width: 62px; height: 62px; flex: 0 0 62px; object-fit: contain; }
+.recommended-pokemon-info h3 { margin: 0; font-size: 16px; }
+.recommended-pokemon-info .tiny { margin-top: 4px; }
+.recipe-method { padding-top: 16px; line-height: 1.5; }
+.team-reasons { padding-left: 17px; margin: 7px 0 0; color: #5e6680; font-size: 12px; }
+.snorlax-form { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); align-items: end; gap: 16px; }
+.snorlax-form > label { color: #5e6680; font-size: 13px; font-weight: 600; }
+.snorlax-form > label select, .snorlax-form > label input { margin-top: 6px; }
+.snorlax-form .snorlax-event-help { grid-column: 1 / -1; margin: 0; line-height: 1.6; }
+.snorlax-form .snorlax-event-help a { color: var(--purple); }
+.snorlax-cooking-plan { padding-top: 22px; margin: 22px 0; border-top: 1px solid var(--line); }
+.snorlax-recipe-card { margin: 14px 0; }
+.snorlax-alternatives { margin: 10px 0 20px; }
+.berry-picker { grid-column: 1 / -1; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.berry-picker legend { padding: 0 6px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.berry-picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+.berry-option { display: flex; align-items: center; gap: 7px; color: #5e6680; font-size: 13px; }
+.berry-option input { width: auto; min-height: auto; margin: 0; accent-color: var(--purple); }
+.fixed-berries { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #5e6680; font-size: 13px; }
+.berry-tag { padding: 6px 9px; border-radius: 16px; color: #5140b8; background: #f0edff; font-weight: 600; }
+.snorlax-score { display: grid; gap: 4px; min-width: 180px; text-align: right; }
+.snorlax-score strong { color: var(--purple); font-size: 26px; }
+.snorlax-progress { margin: 5px 0 20px; }
+.snorlax-progress p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.snorlax-progress-track { height: 12px; overflow: hidden; border-radius: 10px; background: #f0edff; }
+.snorlax-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--purple); }
+.snorlax-pokemon-score { margin: 7px 0 0; color: #216743; font-size: 13px; font-weight: 700; }
+.theoretical-team-panel { padding: 18px; margin-top: 24px; border: 1px dashed #aaa8b8; border-radius: 12px; background: #f5f4f7; }
+.theoretical-team-panel > h2 { margin: 0 0 6px; color: #606070; }
+.theoretical-team-panel .recommended-pokemon { background: #fbfafc; opacity: 0.88; }
+.ideal-ingredient-label { margin: 10px 0 5px; }
+.ideal-ingredient-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ideal-ingredient-list span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 12px; color: #5e6680; background: #f0eef5; font-size: 11px; }
+.ideal-ingredient-list img { width: 20px; height: 20px; object-fit: contain; }
+.theoretical-recipe { padding-top: 18px; margin-top: 18px; border-top: 1px solid #d8d6df; }
+.theoretical-recipe h3 { margin: 0 0 6px; }
+.theoretical-combined-score { color: #5140b8; font-weight: 700; }
+.screenshot-import { padding: 18px; border: 1px dashed var(--line); border-radius: 12px; background: #faf9ff; }
+.screenshot-import h2 { margin-top: 0; }
+.screenshot-import input[type="file"] { width: 100%; margin-top: 7px; font-size: 12px; }
+.screenshot-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.screenshot-actions button:disabled { cursor: wait; opacity: 0.65; }
+#recognized-text-details { display: block; margin-top: 12px; }
+#recognized-text { max-height: 180px; overflow: auto; white-space: pre-wrap; font: inherit; }
+.snorlax-selection-error { margin: 16px 0 0; }
+.actions { display: flex; justify-content: flex-end; gap: 5px; white-space: nowrap; }
+.actions form { margin: 0; }
+.empty { padding: 52px 20px; text-align: center; }
+.empty-icon { margin-bottom: 10px; color: var(--purple); font-size: 28px; }
+.notice { margin-bottom: 18px; padding: 12px 15px; border-radius: 9px; font-size: 14px; }
+.notice.success { color: #216743; background: var(--mint); }
+.notice.error { color: #9f3746; background: #fff0f1; }
+footer { padding: 12px 2px; color: var(--muted); font-size: 12px; text-align: center; }
+.back-link { display: inline-block; margin-bottom: 24px; color: var(--purple); font-weight: 600; text-decoration: none; }
+.form-header { margin-bottom: 22px; }
+.pokemon-form section { padding-bottom: 23px; margin-bottom: 23px; border-bottom: 1px solid var(--line); }
+.pokemon-form section h2 { margin-bottom: 18px; }
+.grid { display: grid; gap: 15px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+label { display: block; color: #555f78; font-size: 12px; font-weight: 600; }
+label input { display: block; margin-top: 7px; color: var(--ink); font-size: 14px; font-weight: 400; }
+.shiny-toggle { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.shiny-toggle input[type="checkbox"] { width: auto; min-height: auto; margin: 0; accent-color: var(--purple); }
+.pokemon-select-row, .ingredient-input-row { display: flex; align-items: center; gap: 9px; }
+.pokemon-select-row input { flex: 1; min-width: 0; }
+.pokemon-preview { width: 48px; height: 48px; object-fit: contain; }
+.ingredient-preview { width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
+.duration-inputs, .energy-control { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.duration-inputs > span { display: flex; align-items: center; gap: 4px; }
+.duration-inputs input { width: 76px; min-height: 42px; margin-top: 0; text-align: center; }
+.duration-inputs small { color: var(--muted); font-size: 11px; }
+.energy-label { margin-top: 15px; }
+.energy-control input { flex: 1; margin-top: 0; }
+.energy-control output { min-width: 48px; color: var(--purple); font-weight: 700; text-align: right; }
+.subskills { margin-top: 15px; }
+.subskill-input.rarity-common { border-color: #aeb4be; background: #f0f1f3; }
+.subskill-input.rarity-rare { border-color: #69a8e8; background: #eaf4ff; }
+.subskill-input.rarity-very-rare { border-color: #d1a42b; background: #fff5d5; }
+.full-width { grid-column: 1 / -1; }
+.ribbon-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.ribbon-choice { display: flex; min-width: 90px; align-items: center; gap: 7px; padding: 9px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+.ribbon-choice input[type="radio"] { width: auto; min-height: auto; margin: 0; accent-color: var(--purple); }
+.ribbon-choice img { width: 42px; height: 42px; object-fit: contain; }
+.ribbon-placeholder { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 50%; color: #8065d9; background: #f0edff; font-size: 22px; }
+.ribbon-choice span { color: var(--ink); font-size: 12px; }
+.form-actions { justify-content: flex-end; }
+.evolve-panel h2 { margin-bottom: 20px; }
+.evolve-effects { padding-left: 20px; margin: 18px 0 22px; line-height: 1.8; }
+@media (max-width: 760px) {
+  .page { padding: 28px 15px; }
+  .topbar, .list-heading, .import-panel { align-items: stretch; flex-direction: column; }
+  .snorlax-form { grid-template-columns: 1fr; }
+  .snorlax-score { text-align: left; }
+  .fixed-berries, .berry-picker { grid-column: auto; }
+  .recipe-team-header { align-items: flex-start; }
+  .recipe-team-image { width: 76px; height: 76px; }
+  .catalog-actions { align-items: stretch; }
+  .topbar .button { align-self: flex-start; }
+  .top-actions { align-items: stretch; flex-wrap: wrap; }
+  .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .duration-inputs input { width: 68px; }
+  .search input { width: 100%; }
+  .search { align-items: stretch; }
+  .recipe-filters { align-items: stretch; flex-direction: column; }
+  .recipe-progress { align-items: stretch; flex-direction: column; }
+  .recipe-level-input { flex-basis: auto; }
+  .meal-count-form { align-items: stretch; flex-direction: column; }
+  .import-form { align-items: stretch; flex-direction: column; }
+  .import-form input { padding: 8px; }
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Sleep · Recetas e ingredientes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">POKÉMON SLEEP</p>
+        <h1>Recetas e ingredientes</h1>
+        <p class="muted">Marca las recetas que ya descubriste y apunta tus ingredientes para saber qué puedes cocinar.</p>
+      </div>
+      <div class="top-actions">
+        <a class="button secondary" href="{{ url_for('dream_shard_team') }}">Equipo de fragmentos</a>
+        <a class="button secondary" href="{{ url_for('snorlax_team') }}">Equipo para Snorlax</a>
+        <a class="button secondary" href="{{ url_for('index') }}">Volver al inventario</a>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="notice {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="panel import-panel">
+      <div>
+        <h2>Catálogo de recetas</h2>
+        <p class="muted">Incluye curris, ensaladas y postres; queda guardado en este equipo para consultar sin internet.</p>
+        <p class="tiny">{{ recipes|length }} recetas en esta vista{% if last_updated %} · Última actualización: {{ last_updated[:10] }}{% endif %}</p>
+      </div>
+      <form action="{{ url_for('sync_recipes') }}" method="post">
+        <button class="button primary" type="submit">Actualizar recetas</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>Mis ingredientes</h2>
+          <p class="muted">Deja una casilla vacía si no sabes la cantidad. Escribe 0 si no te queda nada.</p>
+        </div>
+      </div>
+      <form action="{{ url_for('update_ingredient_stock') }}" method="post">
+        <div class="ingredient-stock-grid">
+          {% for ingredient in ingredients %}
+            <label class="ingredient-stock">
+              <span class="ingredient-stock-name">
+                {% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}
+                {{ ingredient.name }}
+              </span>
+              <input type="number" min="0" step="1" name="stock_{{ ingredient.slug }}" value="{{ ingredient.quantity if ingredient.quantity is not none else '' }}" placeholder="Sin dato" aria-label="Cantidad de {{ ingredient.name }}">
+            </label>
+          {% endfor %}
+        </div>
+        <div class="form-actions"><button class="button primary" type="submit">Guardar cantidades</button></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>Recetas</h2>
+          <p class="muted">El tamaño indica los ingredientes necesarios. «Poder base» es el valor de la receta antes de los bonos del juego.</p>
+        </div>
+        <form class="recipe-filters" method="get" action="{{ url_for('recipes') }}">
+          <label>Categoría
+            <select name="category">
+              <option value="">Todas</option>
+              {% for category in categories %}
+                <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>Mostrar
+            <select name="status">
+              <option value="all" {% if selected_status == "all" %}selected{% endif %}>Todas</option>
+              <option value="missing" {% if selected_status == "missing" %}selected{% endif %}>No descubiertas</option>
+              <option value="discovered" {% if selected_status == "discovered" %}selected{% endif %}>Descubiertas</option>
+              <option value="cookable" {% if selected_status == "cookable" %}selected{% endif %}>Puedo cocinar ahora</option>
+            </select>
+          </label>
+          <button class="button secondary" type="submit">Filtrar</button>
+        </form>
+      </div>
+
+      {% if recipes %}
+        <div class="recipe-grid">
+          {% for recipe in recipes %}
+            <article class="recipe-card">
+              <div class="recipe-card-heading">
+                <div>
+                  <span class="recipe-category">{{ recipe.category }}</span>
+                  <div class="recipe-title">
+                    {% if recipe.image %}<img src="{{ url_for('static', filename=recipe.image) }}" alt="">{% endif %}
+                    <h3>{{ recipe.name }}</h3>
+                  </div>
+                </div>
+                <span class="recipe-status {{ recipe.availability }}">
+                  {% if recipe.availability == "ready" %}Lista para cocinar
+                  {% elif recipe.availability == "shortage" %}Faltan ingredientes
+                  {% else %}Stock incompleto{% endif %}
+                </span>
+              </div>
+              <p class="recipe-meta">Puchero: {{ recipe.pot_size }} ingredientes · Poder base: {{ recipe.base_power }}</p>
+              <div class="recipe-ingredients">
+                {% for ingredient in recipe.ingredients %}
+                  <span class="recipe-ingredient">
+                    {% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}
+                    <span>
+                      <strong>{{ ingredient.name }}</strong>
+                      <small>{{ ingredient.quantity }} necesarios · {% if ingredient.available is none %}sin dato{% else %}{{ ingredient.available }} disponibles{% endif %}</small>
+                      {% if ingredient.shortage %}<small class="ingredient-shortage">Faltan {{ ingredient.shortage }}</small>{% endif %}
+                    </span>
+                  </span>
+                {% endfor %}
+              </div>
+              <a class="button secondary small recipe-team-link" href="{{ url_for('recipe_team', recipe_key=recipe.recipe_key) }}">Generar equipo para esta receta</a>
+              <form class="recipe-progress" action="{{ url_for('update_recipe_progress') }}" method="post">
+                <input type="hidden" name="recipe_key" value="{{ recipe.recipe_key }}">
+                <label class="discovered-toggle">
+                  <input type="checkbox" name="discovered" value="1" {% if recipe.discovered %}checked{% endif %}>
+                  Ya descubrí esta receta
+                </label>
+                <label class="recipe-level-input">Nivel del plato (1–70)
+                  <input type="number" name="recipe_level" min="1" max="70" step="1" value="{{ recipe.recipe_level }}">
+                </label>
+                <button class="button secondary small" type="submit">Guardar</button>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty">
+          <div class="empty-icon">✦</div>
+          <h3>No hay recetas con estos filtros</h3>
+          <p class="muted">Prueba otra categoría o cambia el filtro de estado.</p>
+        </div>
+      {% endif %}
+    </section>
+    <footer>El progreso y el stock se guardan en la base de datos local. Actualizar el catálogo requiere internet; consultar recetas no.</footer>
+  </main>
+</body>
+</html>

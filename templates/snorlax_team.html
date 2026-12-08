@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Sleep · Equipo para Snorlax</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="{{ url_for('index') }}">← Volver al inventario</a>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">EQUIPOS</p>
+        <h1>Subir el rango de Snorlax</h1>
+        <p class="muted">Compara bayas, platos, categoría semanal y bonus de evento para estimar el rango de Snorlax.</p>
+      </div>
+      <div class="top-actions">
+        <a class="button secondary" href="{{ url_for('recipes') }}">Recetas e ingredientes</a>
+        <a class="button secondary" href="{{ url_for('dream_shard_team') }}">Equipo de fragmentos</a>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="notice {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="panel">
+      <h2>Configura tu semana</h2>
+      <p class="muted">Indica las bayas, el plato que pide Snorlax y los bonus semanales que aparecen en tu juego.</p>
+      {% if active_events %}
+        <p class="notice success">
+          Evento{% if active_events|length > 1 %}s{% endif %} en curso:
+          {% for event in active_events %}
+            <a href="{{ event.source_url }}" target="_blank" rel="noopener">{{ event.name }}</a>
+            · {{ event.start_date }} a {{ event.end_date }}{% if not loop.last %}; {% endif %}
+          {% endfor %}
+          {% if event_profile != "bountiful_2026" %}
+            . El calendario muestra fechas y nombres; si el evento modifica la cocina, introduce sus bonus en «Otro evento».
+          {% endif %}
+        </p>
+      {% else %}
+        <p class="tiny">No hay eventos con fechas registradas para hoy.</p>
+      {% endif %}
+      {% if calendar_sync_error %}
+        <p class="notice error">No se pudo actualizar el calendario: {{ calendar_sync_error }}. Se muestran las fechas guardadas; puedes volver a intentar con el botón.</p>
+      {% endif %}
+      {% if upcoming_events %}
+        <p class="tiny">Próximos eventos:
+          {% for event in upcoming_events %}
+            <a href="{{ event.source_url }}" target="_blank" rel="noopener">{{ event.name }}</a>
+            ({{ event.start_date }}–{{ event.end_date }}){% if not loop.last %} · {% endif %}
+          {% endfor %}
+        </p>
+      {% endif %}
+      <p class="tiny">
+        Calendario guardado localmente{% if calendar_last_updated %} · actualizado {{ calendar_last_updated[:10] }}{% else %} · fechas iniciales incluidas{% endif %}.
+        Fuente de respaldo: <a href="https://www.pokexperto.net/index2.php?seccion=pokemonsleep/eventos" target="_blank" rel="noopener">Pokéxperto</a>.
+      </p>
+      <form method="post" action="{{ url_for('sync_event_calendar') }}">
+        <button class="button secondary" type="submit">Actualizar calendario de eventos</button>
+      </form>
+      <form class="snorlax-form" method="get" action="{{ url_for('snorlax_team') }}">
+        <label>Isla
+          <select name="island">
+            {% for key, option in islands.items() %}
+              <option value="{{ key }}" {% if island_key == key %}selected{% endif %}>{{ option.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Bonus de zona (%)
+          <input type="number" name="island_bonus" min="0" max="100" step="1" value="{{ island_bonus }}">
+        </label>
+        <label>Rango objetivo
+          <select name="target_rank">
+            {% for option in rank_options %}
+              <option value="{{ option.index }}" {% if target_rank_index == option.index %}selected{% endif %}>{{ option.name }} · {{ option.threshold }} Poder Zzz</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Platos que quiere Snorlax
+          <select name="dish_category">
+            <option value="" {% if not selected_category %}selected{% endif %}>Cualquier categoría</option>
+            {% for category in categories %}
+              <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Capacidad base del puchero
+          <input type="number" name="pot_capacity" min="15" max="200" step="1" value="{{ pot_capacity }}">
+          <small class="tiny">Sin el aumento temporal del evento.</small>
+        </label>
+        <label>Comidas de esta receta esta semana
+          <input type="number" name="meals" min="1" max="21" step="1" value="{{ meals }}">
+          <small class="tiny">Máximo 21: tres al día durante siete días.</small>
+        </label>
+        <label>Evento de cocina
+          <select name="event">
+            <option value="none" {% if event_profile == "none" %}selected{% endif %}>Sin bonus / no indicado</option>
+            <option value="bountiful_2026" {% if event_profile == "bountiful_2026" %}selected{% endif %}>Comilona copiosa · 16–23 nov. 2026</option>
+            <option value="custom" {% if event_profile == "custom" %}selected{% endif %}>Otro evento (introducir bonus)</option>
+          </select>
+        </label>
+        <label>Bonus general de platos (%) · solo «Otro evento»
+          <input type="number" name="meal_bonus_pct" min="0" max="1000" step="1" value="{{ custom_meal_bonus }}">
+        </label>
+        <label>Bonus del puchero (ingredientes) · solo «Otro evento»
+          <input type="number" name="event_pot_bonus" min="0" max="200" step="1" value="{{ custom_pot_bonus }}">
+        </label>
+        <label>Ingrediente que activa el bonus del plato · solo «Otro evento»
+          <select name="event_ingredient">
+            <option value="">Ninguno</option>
+            {% for slug, name in ingredient_options.items() %}
+              <option value="{{ slug }}" {% if custom_ingredient_slug == slug %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Bonus del plato si lo contiene (%) · solo «Otro evento»
+          <input type="number" name="ingredient_bonus_pct" min="0" max="1000" step="1" value="{{ custom_ingredient_bonus }}">
+        </label>
+        <p class="tiny snorlax-event-help">
+          Durante sus fechas, la Comilona copiosa se selecciona automáticamente: aumenta el puchero en 30 ingredientes y multiplica por 1,5 el vigor de los platos que contienen Frutos Secos de Picoteo. Snorlax acepta cualquier categoría. Para otro evento, introduce sus bonus tal como aparecen en el juego.
+          <a href="https://www.pokexperto.net/index2.php?seccion=pokemonsleep/evento&id=g74" target="_blank" rel="noopener">Fuente y detalles del evento</a>.
+        </p>
+
+        {% if island_key == "verdegal" %}
+          <fieldset class="berry-picker">
+            <legend>Bayas favoritas de esta semana en Isla Verdegal (elige 3)</legend>
+            <div class="berry-picker-grid">
+              {% for berry in berry_options %}
+                <label class="berry-option">
+                  <input type="checkbox" name="berry" value="{{ berry }}" {% if berry in selected_berries %}checked{% endif %}>
+                  {{ berry }}
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% else %}
+          <div class="fixed-berries">
+            <strong>Bayas favoritas en {{ island.name }}:</strong>
+            {% for berry in favorite_berries %}<span class="berry-tag">{{ berry }}</span>{% endfor %}
+          </div>
+        {% endif %}
+        <button class="button primary" type="submit">Generar equipo</button>
+      </form>
+      {% if selection_error %}<p class="notice error snorlax-selection-error">{{ selection_error }}</p>{% endif %}
+    </section>
+
+    {% if recommendation %}
+      <section class="panel">
+        <div class="list-heading">
+          <div>
+            <h2>Equipo de bayas sugerido · {{ recommendation.island_name }}</h2>
+            <p class="muted">{{ recommendation.team|length }} de 5 puestos · {{ recommendation.collection_size }} Pokémon registrados</p>
+          </div>
+          <div class="snorlax-score">
+            <span class="tiny">Poder semanal estimado solo por bayas</span>
+            <strong>{{ recommendation.estimated_power_display }}</strong>
+            <span>Rango estimado solo con bayas: {{ recommendation.estimated_rank }}</span>
+            {% if recommendation.combined_rank %}
+              <span class="tiny">Con la receta sugerida: {{ recommendation.combined_power_display }} · {{ recommendation.combined_rank }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="snorlax-progress">
+          <div class="snorlax-progress-track"><span style="width: {{ recommendation.target_progress }}%"></span></div>
+          <p>Progreso estimado hacia <strong>{{ recommendation.target_rank }}</strong>:
+            {{ recommendation.target_progress }}% de {{ recommendation.target_threshold_display }} Poder Zzz.</p>
+        </div>
+
+        {% if recommendation.cooking_plan %}
+          {% set cooking = recommendation.cooking_plan %}
+          {% set recipe = cooking.recipe %}
+          <section class="snorlax-cooking-plan">
+            <div class="list-heading">
+              <div>
+                <h2>Receta recomendada para la semana</h2>
+                <p class="muted">
+                  {% if selected_category %}Categoría: {{ selected_category }}{% else %}Categoría: cualquiera{% endif %}
+                  · Puchero disponible: {{ cooking.effective_pot_capacity }} ingredientes
+                  · {{ cooking.meals }} comidas
+                </p>
+              </div>
+              <div class="snorlax-score">
+                <span class="tiny">Poder Zzz estimado de los platos</span>
+                <strong>{{ recipe.estimated_weekly_power_display }}</strong>
+                <span>≈ {{ recipe.estimated_power_per_meal_display }} por comida</span>
+              </div>
+            </div>
+            <article class="recipe-card snorlax-recipe-card">
+              <div class="recipe-card-heading">
+                <div>
+                  <span class="recipe-category">{{ recipe.category }} · Nv. {{ recipe.recipe_level }}</span>
+                  <div class="recipe-title">
+                    {% if recipe.image %}<img src="{{ url_for('static', filename=recipe.image) }}" alt="">{% endif %}
+                    <h3>{{ recipe.name }}</h3>
+                  </div>
+                </div>
+                <span class="recipe-status {{ 'ready' if recipe.team_ingredient_coverage else 'shortage' }}">
+                  {% if recipe.team_ingredient_coverage %}Ingredientes con stock o fuente registrada
+                  {% else %}Falta apoyo para algunos ingredientes{% endif %}
+                </span>
+              </div>
+              <p class="recipe-meta">Puchero: {{ recipe.pot_size }} · Poder base Nv. 1: {{ recipe.base_power }} · Multiplicador de Nv. {{ recipe.recipe_level }}: ×{{ recipe.level_multiplier }}</p>
+              {% if recipe.event_ingredient_bonus %}
+                <p class="tiny">Bonus de evento aplicado: +{{ recipe.event_ingredient_bonus }} por comida porque contiene {{ cooking.event_ingredient_name }}.</p>
+              {% endif %}
+              <div class="recipe-ingredients">
+                {% for ingredient in recipe.ingredients %}
+                  <span class="recipe-ingredient">
+                    {% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}
+                    <span><strong>{{ ingredient.name }}</strong><small>{{ ingredient.quantity }} por comida · {{ ingredient.weekly_quantity }} para {{ cooking.meals }} comidas</small></span>
+                  </span>
+                {% endfor %}
+              </div>
+              {% if recipe.missing_ingredients %}
+                <p class="notice error recipe-team-notice">No hay suficiente stock registrado ni Pokémon con estos ingredientes desbloqueados: {% for ingredient in recipe.missing_ingredients %}{{ ingredient.name }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+              {% endif %}
+              <a class="button secondary small recipe-team-link" href="{{ url_for('recipe_team', recipe_key=recipe.recipe_key, meals=cooking.meals) }}">Generar equipo para conseguir sus ingredientes</a>
+            </article>
+            {% if cooking.alternatives %}
+              <p class="tiny snorlax-alternatives">Otras opciones:
+                {% for alternative in cooking.alternatives %}
+                  {{ alternative.name }} ({{ alternative.estimated_weekly_power_display }} Poder Zzz)
+                  {% if not loop.last %} · {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+            {% if recommendation.combined_rank %}
+              <div class="snorlax-progress">
+                <div class="snorlax-progress-track"><span style="width: {{ recommendation.combined_progress }}%"></span></div>
+                <p>Proyección potencial con bayas y platos: <strong>{{ recommendation.combined_rank }}</strong> · {{ recommendation.combined_progress }}% del objetivo {{ recommendation.target_rank }}.</p>
+              </div>
+            {% else %}
+              <p class="notice error">No calculo un rango combinado porque falta registrar stock o Pokémon capaces de aportar todos los ingredientes de esta receta.</p>
+            {% endif %}
+            <p class="tiny recipe-method">
+              La proyección suma el mejor equipo de bayas y los platos indicados. Supone que puedes preparar todas las comidas y no añade ingredientes extra al puchero ni calcula platos riquísimos, activaciones aleatorias, energía o cambios de equipo; si necesitas otro equipo para reunir ingredientes, el resultado real será menor. No es una garantía de rango.
+            </p>
+          </section>
+        {% else %}
+          <p class="notice error">No hay recetas de esa categoría que quepan en la capacidad indicada del puchero. Revisa la categoría y el tamaño.</p>
+        {% endif %}
+
+        {% if recommendation.team %}
+          <div class="recommended-team-grid">
+            {% for entry in recommendation.team %}
+              <article class="recommended-pokemon">
+                {% if entry.pokemon_image %}<img class="recommended-pokemon-image" src="{{ url_for('static', filename=entry.pokemon_image) }}" alt="">{% endif %}
+                <div class="recommended-pokemon-info">
+                  <h3>{{ entry.pokemon }}{% if entry.variant %} <span class="variant">{{ entry.variant }}</span>{% endif %}</h3>
+                  <p class="tiny">Nv. {{ entry.level or "?" }} · {{ entry.berry or "Baya sin registrar" }} · {{ entry.specialty or "Especialidad sin registrar" }}</p>
+                  <p class="snorlax-pokemon-score">≈ {{ entry.snorlax_weekly_power_display }} Poder Zzz/semana</p>
+                  {% if entry.snorlax_frequency_display %}<p class="tiny">Frecuencia usada: {{ entry.snorlax_frequency_display }}</p>{% endif %}
+                  <ul class="team-reasons">{% for reason in entry.snorlax_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+          {% if recommendation.team|length < 5 %}
+            <p class="notice recipe-team-notice">Solo tienes {{ recommendation.team|length }} Pokémon registrados; añade más para completar los cinco puestos.</p>
+          {% endif %}
+        {% else %}
+          <div class="empty">
+            <div class="empty-icon">✦</div>
+            <h3>Aún no hay Pokémon registrados</h3>
+            <p class="muted">Añade tus Pokémon para recibir una recomendación.</p>
+            <a class="button primary" href="{{ url_for('new_pokemon') }}">Añadir Pokémon</a>
+          </div>
+        {% endif %}
+        <p class="tiny recipe-method">La proyección de bayas supone que la frecuencia actual se mantiene durante 7 días; duplica las bayas favoritas y aplica el bonus de zona indicado. Usa el poder de baya según el nivel con interpolación entre niveles publicados. No simula cambios de energía ni activaciones aleatorias, por lo que el rango es orientativo y no una garantía.</p>
+        {% if theoretical_recommendation and theoretical_recommendation.team %}
+          <section class="theoretical-team-panel">
+            <h2>Equipo ideal teórico · todo el catálogo</h2>
+            <p class="tiny">Referencia sombreada, no es un equipo de tu inventario. Compara todas las especies y variantes de la base de datos con los mismos ajustes de isla y bayas; supone Nv. 60, 100% de energía, naturaleza neutral y sin subhabilidades ni cintas. El equipo se elige por su aporte de bayas; debajo puedes ver sus ingredientes posibles y la receta más potente que podría preparar según la categoría, el puchero y el evento.</p>
+            <p><strong>{{ theoretical_recommendation.estimated_power_display }} Poder Zzz/semana</strong> · Rango orientativo: {{ theoretical_recommendation.estimated_rank }} · {{ theoretical_recommendation.collection_size }} entradas de catálogo evaluadas</p>
+            <div class="recommended-team-grid">
+              {% for entry in theoretical_recommendation.team %}
+                <article class="recommended-pokemon">
+                  {% if entry.pokemon_image %}<img class="recommended-pokemon-image" src="{{ url_for('static', filename=entry.pokemon_image) }}" alt="">{% endif %}
+                  <div class="recommended-pokemon-info">
+                    <h3>{{ entry.pokemon }}{% if entry.variant %} <span class="variant">{{ entry.variant }}</span>{% endif %}</h3>
+                    <p class="tiny">Referencia Nv. 60 · {{ entry.berry }} · {{ entry.specialty }}</p>
+                    <p class="snorlax-pokemon-score">≈ {{ entry.snorlax_weekly_power_display }} Poder Zzz/semana</p>
+                    {% if entry.snorlax_frequency_display %}<p class="tiny">Frecuencia teórica: {{ entry.snorlax_frequency_display }}</p>{% endif %}
+                    {% if entry.ideal_ingredients %}
+                      <p class="tiny ideal-ingredient-label">Ingredientes posibles (sin cantidades):</p>
+                      <div class="ideal-ingredient-list">
+                        {% for ingredient in entry.ideal_ingredients %}
+                          <span>{% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}{{ ingredient.name }}</span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+            {% if theoretical_cooking_plan %}
+              {% set ideal_recipe = theoretical_cooking_plan.recipe %}
+              <section class="theoretical-recipe">
+                <div class="list-heading">
+                  <div>
+                    <h3>Mejor receta para este equipo teórico</h3>
+                    <p class="tiny">
+                      {% if selected_category %}Categoría: {{ selected_category }}{% else %}Categoría: cualquiera{% endif %}
+                      · Puchero disponible: {{ theoretical_cooking_plan.effective_pot_capacity }} ingredientes
+                      · {{ theoretical_cooking_plan.meals }} comidas
+                    </p>
+                  </div>
+                  <div class="snorlax-score">
+                    <span class="tiny">Poder Zzz estimado de la receta</span>
+                    <strong>{{ ideal_recipe.estimated_weekly_power_display }}</strong>
+                    <span>≈ {{ ideal_recipe.estimated_power_per_meal_display }} por comida</span>
+                  </div>
+                </div>
+                <article class="recipe-card snorlax-recipe-card">
+                  <div class="recipe-card-heading">
+                    <div>
+                      <span class="recipe-category">{{ ideal_recipe.category }} · Nv. {{ ideal_recipe.recipe_level }}</span>
+                      <div class="recipe-title">
+                        {% if ideal_recipe.image %}<img src="{{ url_for('static', filename=ideal_recipe.image) }}" alt="">{% endif %}
+                        <h4>{{ ideal_recipe.name }}</h4>
+                      </div>
+                    </div>
+                    <span class="recipe-status {{ 'ready' if ideal_recipe.team_ingredient_coverage else 'shortage' }}">
+                      {% if ideal_recipe.team_ingredient_coverage %}El equipo ofrece todos los tipos de ingrediente
+                      {% else %}Al equipo le faltan tipos de ingrediente{% endif %}
+                    </span>
+                  </div>
+                  <p class="recipe-meta">Puchero: {{ ideal_recipe.pot_size }} · Poder base Nv. 1: {{ ideal_recipe.base_power }} · Multiplicador de Nv. {{ ideal_recipe.recipe_level }}: ×{{ ideal_recipe.level_multiplier }}</p>
+                  {% if ideal_recipe.event_ingredient_bonus %}
+                    <p class="tiny">Bonus de evento aplicado: +{{ ideal_recipe.event_ingredient_bonus }} por comida porque contiene {{ theoretical_cooking_plan.event_ingredient_name }}.</p>
+                  {% endif %}
+                  <div class="recipe-ingredients">
+                    {% for ingredient in ideal_recipe.ingredients %}
+                      <span class="recipe-ingredient">
+                        {% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}
+                        <span><strong>{{ ingredient.name }}</strong><small>{{ ingredient.quantity }} por comida · {{ ingredient.weekly_quantity }} para {{ theoretical_cooking_plan.meals }} comidas</small></span>
+                      </span>
+                    {% endfor %}
+                  </div>
+                  {% if ideal_recipe.missing_ingredients %}
+                    <p class="notice error recipe-team-notice">Según el catálogo, faltan estos ingredientes en el equipo teórico: {% for ingredient in ideal_recipe.missing_ingredients %}{{ ingredient.name }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+                  {% endif %}
+                  {% if theoretical_recommendation.combined_rank %}
+                    <p class="tiny theoretical-combined-score">Bayas y receta: {{ theoretical_recommendation.combined_power_display }} Poder Zzz/semana · rango potencial {{ theoretical_recommendation.combined_rank }}, si se reúnen los ingredientes necesarios.</p>
+                  {% endif %}
+                </article>
+                <p class="tiny recipe-method">No hace falta que la receta esté descubierta: se usa su nivel guardado o Nv. 1 si aún no tiene progreso registrado. Los ingredientes mostrados son los tipos que permite el catálogo, no cantidades producidas; la proyección no garantiza que este equipo reúna suficiente stock para cocinar todas las comidas.</p>
+              </section>
+            {% else %}
+              <p class="tiny">No hay una receta del catálogo que cumpla la categoría y capacidad indicadas.</p>
+            {% endif %}
+          </section>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

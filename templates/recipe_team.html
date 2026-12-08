@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Sleep · Equipo para {{ recipe.name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="{{ url_for('recipes') }}">← Volver a recetas</a>
+    <header class="recipe-team-header">
+      {% if recipe.image %}<img class="recipe-team-image" src="{{ url_for('static', filename=recipe.image) }}" alt="">{% endif %}
+      <div>
+        <p class="eyebrow">{{ recipe.category }}</p>
+        <h1>Equipo para {{ recipe.name }}</h1>
+        <p class="muted">Recomendación basada en los Pokémon y los ingredientes que tienes registrados.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Ingredientes de la receta</h2>
+      <form class="meal-count-form" method="get" action="{{ url_for('recipe_team', recipe_key=recipe.recipe_key) }}">
+        <label>Comidas de esta receta que quieres preparar esta semana
+          <input type="number" name="meals" min="1" max="21" value="{{ meals }}" required>
+        </label>
+        <button class="button secondary" type="submit">Actualizar objetivo</button>
+      </form>
+      <div class="recipe-ingredients recipe-targets">
+        {% for ingredient in recipe.ingredients %}
+          <span class="recipe-ingredient">
+            {% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}
+            <span>
+              <strong>{{ ingredient.name }}</strong>
+              <small>{{ ingredient.quantity }} por comida · {{ ingredient.weekly_quantity }} para {{ meals }} comidas · {% if ingredient.available is none %}stock sin registrar; objetivo {{ ingredient.needed_quantity }}{% elif ingredient.needed_quantity %}{{ ingredient.available }} en stock; faltan {{ ingredient.needed_quantity }}{% else %}{{ ingredient.available }} en stock; suficiente{% endif %}</small>
+            </span>
+          </span>
+        {% endfor %}
+      </div>
+      {% if recommendation.uncovered %}
+        <div class="notice error recipe-team-notice">
+          No hay ningún Pokémon registrado con ingredientes desbloqueados para:
+          {% for ingredient in recommendation.uncovered %}{{ ingredient.name }}{% if not loop.last %}, {% endif %}{% endfor %}.
+          Revisa los ingredientes y niveles de tu inventario.
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>Equipo recomendado</h2>
+          <p class="muted">{{ recommendation.available_team_slots }} de 5 puestos recomendados · {{ recommendation.collection_size }} Pokémon registrados</p>
+        </div>
+      </div>
+
+      {% if recommendation.team %}
+        <div class="recommended-team-grid">
+          {% for entry in recommendation.team %}
+            <article class="recommended-pokemon">
+              {% if entry.pokemon_image %}<img class="recommended-pokemon-image" src="{{ url_for('static', filename=entry.pokemon_image) }}" alt="">{% endif %}
+              <div class="recommended-pokemon-info">
+                <h3>{{ entry.pokemon }}{% if entry.variant %} <span class="variant">{{ entry.variant }}</span>{% endif %}</h3>
+                <p class="tiny">Nv. {{ entry.level or "?" }} · {{ entry.specialty or "Especialidad sin registrar" }}</p>
+                {% if entry.frequency_display %}<p class="tiny">Frecuencia estimada: {{ entry.frequency_display }}</p>{% endif %}
+                {% if entry.matching_ingredients %}
+                  <p class="tiny">Puede aportar a la receta:
+                    {% for ingredient in entry.matching_ingredients %}{{ ingredient.name }}{% if ingredient.slots > 1 %} ({{ ingredient.slots }} huecos){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+                  </p>
+                {% else %}
+                  <p class="tiny">Apoyo del equipo; no tiene ingredientes desbloqueados de esta receta.</p>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty">
+          <div class="empty-icon">✦</div>
+          <h3>Aún no hay Pokémon en el inventario</h3>
+          <p class="muted">Añade tus Pokémon para recibir una recomendación de equipo.</p>
+          <a class="button primary" href="{{ url_for('new_pokemon') }}">Añadir Pokémon</a>
+        </div>
+      {% endif %}
+
+      {% if recommendation.team and recommendation.available_team_slots < 5 %}
+        <p class="notice recipe-team-notice">Solo tienes {{ recommendation.available_team_slots }} Pokémon registrados; el equipo se completará cuando añadas más.</p>
+      {% endif %}
+      <p class="tiny recipe-method">
+        La recomendación prioriza ingredientes que te faltan, ingredientes desbloqueados según el nivel, especialidad, naturaleza, subhabilidades y frecuencia estimada. Por defecto calcula 21 comidas (3 al día durante 7 días); puedes cambiar ese objetivo. No predice cantidades exactas ni activaciones aleatorias. Comprueba también que {{ recipe.category|lower }} sean el tipo de plato que Snorlax pide esta semana.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

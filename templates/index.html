@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Sleep · Mi inventario</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">POKÉMON SLEEP</p>
+        <h1>Mi inventario</h1>
+        <p class="muted">Tus Pokémon y sus variantes, guardados localmente en esta computadora.</p>
+      </div>
+      <div class="top-actions">
+        <a class="button secondary" href="{{ url_for('recipes') }}">Recetas e ingredientes</a>
+        <a class="button secondary" href="{{ url_for('dream_shard_team') }}">Equipo de fragmentos</a>
+        <a class="button secondary" href="{{ url_for('snorlax_team') }}">Equipo para Snorlax</a>
+        <a class="button primary" href="{{ url_for('new_pokemon') }}">＋ Añadir Pokémon</a>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="notice {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="panel import-panel">
+      <div>
+        <h2>Traer tus datos actuales</h2>
+        <p class="muted">Importa las pestañas <strong>MiEquipo</strong> y <strong>BaseData</strong> de tu archivo XLSX, o actualiza el catálogo para cargar los datos y las imágenes.</p>
+        <p class="tiny">{{ pokemon|length }} Pokémon registrados · {{ catalog_count }} Pokémon y variantes en la lista</p>
+      </div>
+      <div class="catalog-actions">
+        <form class="import-form" action="{{ url_for('import_data') }}" method="post" enctype="multipart/form-data">
+          <input type="file" name="workbook" accept=".xlsx" required>
+          <button class="button secondary" type="submit">Importar Excel</button>
+        </form>
+        <form action="{{ url_for('sync_catalog') }}" method="post">
+          <button class="button primary" type="submit">Actualizar catálogo y variantes</button>
+        </form>
+        <a class="button secondary" href="{{ url_for('export_backup') }}">Descargar copia de seguridad</a>
+        <form class="import-form" action="{{ url_for('restore_backup') }}" method="post" enctype="multipart/form-data" onsubmit="return confirm('La restauración reemplazará el inventario y los datos guardados actuales. ¿Quieres continuar?')">
+          <input type="file" name="backup" accept=".sqlite3,.db" required>
+          <button class="button secondary" type="submit">Restaurar copia</button>
+        </form>
+        <p class="tiny">La copia SQLite incluye inventario, catálogo, recetas y cantidades; no incluye las imágenes locales.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>Pokémon registrados</h2>
+          <p class="muted">Las variantes se guardan por separado. La valoración es orientativa y no toma el nivel como medida de calidad.</p>
+        </div>
+        <form class="search" method="get" action="{{ url_for('index') }}">
+          <input type="search" name="q" value="{{ search }}" placeholder="Buscar Pokémon o variante">
+          <button class="button secondary" type="submit">Buscar</button>
+          {% if search %}<a class="button quiet" href="{{ url_for('index') }}">Limpiar</a>{% endif %}
+        </form>
+      </div>
+
+      {% if pokemon %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>N.º</th><th>Pokémon</th><th>Nivel</th><th>Especialidad</th>
+                <th>Valoración</th><th>Ingredientes</th><th>Habilidad principal</th>
+                <th>Frecuencia (actual / estimada)</th><th>Recomendación</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in pokemon %}
+                <tr>
+                  <td>{{ "%04d"|format(entry.pokedex|int) if entry.pokedex else "—" }}</td>
+                  <td>
+                    <span class="pokemon-name-cell">
+                      {% if entry.pokemon_image %}<img class="pokemon-thumb" src="{{ url_for('static', filename=entry.pokemon_image) }}" alt="{{ entry.pokemon }}">{% endif %}
+                      <span>
+                        <strong>{{ entry.pokemon }}</strong>
+                        {% if entry.gender == "Macho" %}<span class="gender-symbol gender-male" title="Macho" aria-label="Macho">♂</span>
+                        {% elif entry.gender == "Hembra" %}<span class="gender-symbol gender-female" title="Hembra" aria-label="Hembra">♀</span>
+                        {% elif entry.gender == "Sin género" %}<span class="gender-symbol gender-unknown" title="Sin género" aria-label="Sin género">⚲</span>{% endif %}
+                        {% if entry.variant %}<span class="variant">{{ entry.variant }}</span>{% endif %}
+                        {% if entry.is_shiny %}<span class="shiny-badge">Shiny</span>{% endif %}
+                        {% if entry.is_favorite %}<span class="shiny-badge">Favorito</span>{% endif %}
+                        <span class="tiny">
+                          {% if entry.obtained_as == "captured" %}Capturado en esta forma
+                          {% elif entry.obtained_as == "evolved" %}Evolucionado · {{ entry.evolution_count or "0" }} veces
+                          {% else %}Origen sin registrar{% endif %}
+                        </span>
+                        <details class="rating-details">
+                          <summary>Datos de la ficha</summary>
+                          <ul>
+                            {% if entry.pokemon_power %}<li>Poder de ayuda: {{ entry.pokemon_power }}</li>{% endif %}
+                            {% if entry.carry_limit %}<li>Puede llevar: {{ entry.carry_limit }}</li>{% endif %}
+                            {% if entry.berry_quantity %}<li>Bayas por ayuda: {{ entry.berry_quantity }}</li>{% endif %}
+                            {% for slot in (1, 2, 3) %}
+                              {% set quantity = entry["ingredient_quantity_" ~ slot] %}
+                              {% if quantity %}<li>Ingrediente {{ slot }} por ayuda: {{ quantity }}</li>{% endif %}
+                            {% endfor %}
+                            {% if entry.candy_count %}<li>Caramelos: {{ entry.candy_count }}</li>{% endif %}
+                            {% if entry.experience_to_next %}<li>EXP para el siguiente nivel: {{ entry.experience_to_next }}</li>{% endif %}
+                            {% if entry.encounter_date %}<li>Fecha de encuentro: {{ entry.encounter_date }}</li>{% endif %}
+                            {% if entry.encounter_location %}<li>Lugar de encuentro: {{ entry.encounter_location }}</li>{% endif %}
+                            {% if entry.shared_sleep_minutes %}<li>Sueño compartido: {{ entry.shared_sleep_minutes }} min</li>{% endif %}
+                            {% if entry.main_skill_description %}<li>{{ entry.main_skill_description }}</li>{% endif %}
+                            {% if entry.energy %}<li>Energía actual: {{ entry.energy }}%</li>{% endif %}
+                          </ul>
+                        </details>
+                      </span>
+                    </span>
+                  </td>
+                  <td>{{ entry.level or "—" }}{% if entry.carry_limit %}<span class="tiny">Puede llevar {{ entry.carry_limit }}</span>{% endif %}</td>
+                  <td>{{ entry.specialty or "—" }}</td>
+                  <td>
+                    <span class="score-badge score-{{ 'high' if entry.value_score >= 80 else 'medium' if entry.value_score >= 60 else 'low' }}">{{ entry.value_score }}/100</span>
+                    <span class="tiny">{{ entry.value_label }}</span>
+                    <details class="rating-details">
+                      <summary>Ver motivos</summary>
+                      {% if entry.value_factors %}
+                        <ul class="rating-factors">
+                          {% for factor in entry.value_factors %}
+                            <li class="rating-factor {{ factor.status }}"><strong>{{ factor.title }}:</strong> {{ factor.detail }}</li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                      {% if entry.value_warnings %}
+                        <ul class="rating-warnings">{% for warning in entry.value_warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+                      {% endif %}
+                      <p class="tiny">Explicación calculada localmente, sin enviar los datos a una IA ni a internet. Es una guía orientativa, no una predicción exacta del juego.</p>
+                    </details>
+                  </td>
+                  <td>
+                    {% if entry.ingredients %}
+                      <span class="ingredient-list">
+                        {% for ingredient in entry.ingredients %}
+                          <span class="ingredient-chip">
+                            {% if ingredient.image %}<img src="{{ url_for('static', filename=ingredient.image) }}" alt="">{% endif %}
+                            {{ ingredient.name }}
+                          </span>
+                        {% endfor %}
+                      </span>
+                    {% else %}—{% endif %}
+                  </td>
+                  <td>{{ entry.main_skill or "—" }}{% if entry.main_skill_level %}<span class="tiny">Nv. {{ entry.main_skill_level }}</span>{% endif %}</td>
+                  <td>
+                    {% if entry.current_frequency_display %}{{ entry.current_frequency_display }} (juego){% endif %}
+                    {% if entry.estimated_frequency_display %}<span class="tiny">Estimada (MiEquipo): {{ entry.estimated_frequency_display }} · Energía actual {{ entry.energy or "100" }}%</span>{% elif entry.frequency_display %}<span class="tiny">Base: {{ entry.frequency_display }}</span>{% endif %}
+                  </td>
+                  <td>
+                    <strong class="recommendation {{ entry.recommendation_class }}">{{ entry.recommendation }}</strong>
+                    <span class="tiny">{{ entry.recommendation_reason }}</span>
+                  </td>
+                  <td class="actions">
+                    {% if not entry.evolutions_remaining or entry.evolutions_remaining|int > 0 %}
+                      <a class="button secondary small" href="{{ url_for('evolve_pokemon_page', pokemon_id=entry.id) }}">Evolucionar</a>
+                    {% endif %}
+                    <a class="button quiet small" href="{{ url_for('edit_pokemon', pokemon_id=entry.id) }}">Editar</a>
+                    <form action="{{ url_for('toggle_keep_preference', pokemon_id=entry.id) }}" method="post">
+                      <button class="button secondary small" type="submit">{% if entry.keep_preference %}Quitar protección{% else %}Quiero conservarlo{% endif %}</button>
+                    </form>
+                    <form action="{{ url_for('delete_pokemon', pokemon_id=entry.id) }}" method="post" onsubmit="return confirm('¿Eliminar este Pokémon del inventario?')">
+                      <button class="button danger small" type="submit">Eliminar</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty">
+          <div class="empty-icon">✦</div>
+          <h3>{% if search %}No se encontraron resultados{% else %}Todavía no hay Pokémon{% endif %}</h3>
+          <p class="muted">{% if search %}Prueba otra búsqueda.{% else %}Importa tu Excel o añade el primero para empezar.{% endif %}</p>
+        </div>
+      {% endif %}
+    </section>
+    <footer>Tu inventario se guarda en esta computadora. Al actualizar el catálogo o abrir una ficha se consultan datos públicos de Pokéxperto; tus Pokémon no se envían.</footer>
+  </main>
+</body>
+</html>

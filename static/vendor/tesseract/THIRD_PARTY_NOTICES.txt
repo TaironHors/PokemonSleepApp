@@ -1,0 +1,14 @@
+Tesseract.js 6.0.1 and tesseract.js-core 6.0.0 are distributed under
+the Apache License 2.0. The license text is included in
+LICENSE-tesseract.js-core.txt.
+
+The Spanish OCR model (spa.traineddata, tessdata 4.0.0) is distributed under
+the Apache License 2.0. Its license text is included in LICENSE-tessdata.txt.
+
+The bundled JavaScript dependency notices are included in
+LICENSE-tesseract-bundle.txt and LICENSE-tesseract-worker.txt.
+
+Upstream projects:
+- https://github.com/naptha/tesseract.js
+- https://github.com/naptha/tesseract.js-core
+- https://github.com/tesseract-ocr/tessdata

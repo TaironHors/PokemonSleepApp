@@ -1,0 +1,2073 @@
+[
+  {
+    "recipe_key": "Curri_Manzana_Selecta",
+    "name": "Curri de Manzana Selecta",
+    "category": "Curris",
+    "pot_size": 7,
+    "base_power": 748,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1001_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Manzana_Selecta"
+  },
+  {
+    "recipe_key": "Sopa_Cremosa",
+    "name": "Sopa Cremosa",
+    "category": "Curris",
+    "pot_size": 7,
+    "base_power": 814,
+    "ingredients": [
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1010.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Sopa_Cremosa"
+  },
+  {
+    "recipe_key": "Curri_Meloso",
+    "name": "Curri Meloso",
+    "category": "Curris",
+    "pot_size": 7,
+    "base_power": 839,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1012.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Meloso"
+  },
+  {
+    "recipe_key": "Curri_Hamburguesa_Vegetariana",
+    "name": "Curri de Hamburguesa Vegetariana",
+    "category": "Curris",
+    "pot_size": 7,
+    "base_power": 856,
+    "ingredients": [
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1011_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Hamburguesa_Vegetariana"
+  },
+  {
+    "recipe_key": "Curri_Hamburguesa_Queso",
+    "name": "Curri de Hamburguesa con Queso",
+    "category": "Curris",
+    "pot_size": 16,
+    "base_power": 1910,
+    "ingredients": [
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 8
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1008_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Hamburguesa_Queso"
+  },
+  {
+    "recipe_key": "Curri_Escalope_Sequia",
+    "name": "Curri con Escalope \"Sequía\"",
+    "category": "Curris",
+    "pot_size": 15,
+    "base_power": 1942,
+    "ingredients": [
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 10
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 5
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1014_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Escalope_Sequia"
+  },
+  {
+    "recipe_key": "Curri_Tomate_Poder_Solar",
+    "name": "Curri de Tomate \"Poder Solar\"",
+    "category": "Curris",
+    "pot_size": 15,
+    "base_power": 2078,
+    "ingredients": [
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 10
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 5
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1003_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Tomate_Poder_Solar"
+  },
+  {
+    "recipe_key": "Curri_Tortilla_Jugosa",
+    "name": "Curri de Tortilla Jugosa",
+    "category": "Curris",
+    "pot_size": 16,
+    "base_power": 2150,
+    "ingredients": [
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 10
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 6
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1015_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Tortilla_Jugosa"
+  },
+  {
+    "recipe_key": "Estofado_Patata",
+    "name": "Estofado de Patata",
+    "category": "Curris",
+    "pot_size": 22,
+    "base_power": 3181,
+    "ingredients": [
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 10
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 8
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 4
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1009.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Estofado_Patata"
+  },
+  {
+    "recipe_key": "Curri_Habas_Corpulencia",
+    "name": "Curri de Habas \"Corpulencia\"",
+    "category": "Curris",
+    "pot_size": 26,
+    "base_power": 3372,
+    "ingredients": [
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 12
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 6
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 4
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 4
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1016_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Habas_Corpulencia"
+  },
+  {
+    "recipe_key": "Curri_Setas_Espora",
+    "name": "Curri de Setas \"Espora\"",
+    "category": "Curris",
+    "pot_size": 23,
+    "base_power": 4162,
+    "ingredients": [
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 14
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1006_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Setas_Espora"
+  },
+  {
+    "recipe_key": "Curri_Bomba_Huevo",
+    "name": "Curri \"Bomba Huevo\"",
+    "category": "Curris",
+    "pot_size": 35,
+    "base_power": 4523,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 12
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 11
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 8
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 4
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1007.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Bomba_Huevo"
+  },
+  {
+    "recipe_key": "Guiso_Maiz_Flexibilidad",
+    "name": "Guiso de Maíz \"Flexibilidad\"",
+    "category": "Curris",
+    "pot_size": 30,
+    "base_power": 4670,
+    "ingredients": [
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 14
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 8
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1017_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Guiso_Maiz_Flexibilidad"
+  },
+  {
+    "recipe_key": "Curri_Picante_Puno_Mareo",
+    "name": "Curri Picante \"Puño Mareo\"",
+    "category": "Curris",
+    "pot_size": 33,
+    "base_power": 5702,
+    "ingredients": [
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 11
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 11
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 11
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1019_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Picante_Puno_Mareo"
+  },
+  {
+    "recipe_key": "Curri_Puerro_Picante",
+    "name": "Curri de Puerro Picante",
+    "category": "Curris",
+    "pot_size": 32,
+    "base_power": 5900,
+    "ingredients": [
+      {
+        "slug": "puerro",
+        "name": "Puerro Grueso",
+        "quantity": 14
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 10
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1005.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Puerro_Picante"
+  },
+  {
+    "recipe_key": "Curri_Cola_Parrilla",
+    "name": "Curri de Cola a la Parrilla",
+    "category": "Curris",
+    "pot_size": 33,
+    "base_power": 7483,
+    "ingredients": [
+      {
+        "slug": "cola",
+        "name": "Cola de Slowpoke",
+        "quantity": 8
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 25
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1002.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Cola_Parrilla"
+  },
+  {
+    "recipe_key": "Curri_Naan_Bomba_Germen",
+    "name": "Curri con Naan \"Bomba Germen\"",
+    "category": "Curris",
+    "pot_size": 39,
+    "base_power": 7950,
+    "ingredients": [
+      {
+        "slug": "frutos",
+        "name": "Frutos Secos de Picoteo",
+        "quantity": 15
+      },
+      {
+        "slug": "calabaza",
+        "name": "Calabaza Suculenta",
+        "quantity": 12
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1026_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Naan_Bomba_Germen"
+  },
+  {
+    "recipe_key": "Curri_Cremoso_Comesuenos",
+    "name": "Curri Cremoso \"Comesueños\"",
+    "category": "Curris",
+    "pot_size": 55,
+    "base_power": 9010,
+    "ingredients": [
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 18
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 15
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 12
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 10
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1004.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Cremoso_Comesuenos"
+  },
+  {
+    "recipe_key": "Curri_Ninja",
+    "name": "Curri Ninja",
+    "category": "Curris",
+    "pot_size": 50,
+    "base_power": 9445,
+    "ingredients": [
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 24
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 9
+      },
+      {
+        "slug": "puerro",
+        "name": "Puerro Grueso",
+        "quantity": 12
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 5
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1013_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Ninja"
+  },
+  {
+    "recipe_key": "Bollito_Curri_Verdegal",
+    "name": "Bollito de Curri Verdegal",
+    "category": "Curris",
+    "pot_size": 63,
+    "base_power": 10945,
+    "ingredients": [
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 20
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 20
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 8
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 15
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1024_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Bollito_Curri_Verdegal"
+  },
+  {
+    "recipe_key": "Curri_Keema_Maiz_Infierno",
+    "name": "Curri Keema de Maíz \"Infierno\"",
+    "category": "Curris",
+    "pot_size": 77,
+    "base_power": 13690,
+    "ingredients": [
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 27
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 24
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 14
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1018_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Keema_Maiz_Infierno"
+  },
+  {
+    "recipe_key": "Guiso_Pumpkaboo_Imitacion",
+    "name": "Guiso Pumpkaboo \"Imitación\"",
+    "category": "Curris",
+    "pot_size": 69,
+    "base_power": 15621,
+    "ingredients": [
+      {
+        "slug": "calabaza",
+        "name": "Calabaza Suculenta",
+        "quantity": 10
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 16
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 18
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 25
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1022_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Guiso_Pumpkaboo_Imitacion"
+  },
+  {
+    "recipe_key": "Crema_Vigorizante_Oculto_Oculto",
+    "name": "Crema Vigorizante \"Poder Oculto\"",
+    "category": "Curris",
+    "pot_size": 92,
+    "base_power": 19061,
+    "ingredients": [
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 28
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 25
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 23
+      },
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 16
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1020_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Crema_Vigorizante_Oculto_Oculto"
+  },
+  {
+    "recipe_key": "Curri_Sukiyaki_Corte",
+    "name": "Curri Sukiyaki \"Corte\"",
+    "category": "Curris",
+    "pot_size": 101,
+    "base_power": 20655,
+    "ingredients": [
+      {
+        "slug": "puerro",
+        "name": "Puerro Grueso",
+        "quantity": 27
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 26
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 26
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 22
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1021_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Curri_Sukiyaki_Corte"
+  },
+  {
+    "recipe_key": "Aguacates_Gratinados_Espesura",
+    "name": "Aguacates Gratinados \"Espesura\"",
+    "category": "Curris",
+    "pot_size": 115,
+    "base_power": 24802,
+    "ingredients": [
+      {
+        "slug": "aguacate",
+        "name": "Aguacate",
+        "quantity": 22
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 20
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 41
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 32
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1023_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Aguacates_Gratinados_Espesura"
+  },
+  {
+    "recipe_key": "Udon_Curri_Bote",
+    "name": "Udon al Curri \"Bote\"",
+    "category": "Curris",
+    "pot_size": 112,
+    "base_power": 25539,
+    "ingredients": [
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 39
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 31
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 22
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 20
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_1025_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Udon_Curri_Bote"
+  },
+  {
+    "recipe_key": "Ensalada_Manzana_Selecta",
+    "name": "Ensalada de Manzana Selecta",
+    "category": "Ensaladas",
+    "pot_size": 8,
+    "base_power": 855,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2012.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Manzana_Selecta"
+  },
+  {
+    "recipe_key": "Ensalada_Jamon_Vegetariano",
+    "name": "Ensalada de Jamón Vegetariano",
+    "category": "Ensaladas",
+    "pot_size": 8,
+    "base_power": 978,
+    "ingredients": [
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2007.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Jamon_Vegetariano"
+  },
+  {
+    "recipe_key": "Ensalada_Siestomate",
+    "name": "Ensalada de Siestomate",
+    "category": "Ensaladas",
+    "pot_size": 8,
+    "base_power": 1045,
+    "ingredients": [
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2008_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Siestomate"
+  },
+  {
+    "recipe_key": "Ensalada_Cesar_Manto_Niveo",
+    "name": "Ensalada César \"Manto Níveo\"",
+    "category": "Ensaladas",
+    "pot_size": 16,
+    "base_power": 1898,
+    "ingredients": [
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 10
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 6
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2003.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Cesar_Manto_Niveo"
+  },
+  {
+    "recipe_key": "Ensalada_Tofu_Onda_Ignea",
+    "name": "Ensalada de Tofu \"Onda Ígnea\"",
+    "category": "Ensaladas",
+    "pot_size": 16,
+    "base_power": 2114,
+    "ingredients": [
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 10
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 6
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2016.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Tofu_Onda_Ignea"
+  },
+  {
+    "recipe_key": "Ensalada_Manzana_Queso_Atraccion",
+    "name": "Ensalada de Manzana y Queso \"Atracción\"",
+    "category": "Ensaladas",
+    "pot_size": 23,
+    "base_power": 2655,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 15
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 5
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 3
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2014_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Manzana_Queso_Atraccion"
+  },
+  {
+    "recipe_key": "Ensalada_Maiz_Ataque_Furia",
+    "name": "Ensalada de Maíz \"Ataque Furia\"",
+    "category": "Ensaladas",
+    "pot_size": 17,
+    "base_power": 2785,
+    "ingredients": [
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 9
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2019_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Maiz_Ataque_Furia"
+  },
+  {
+    "recipe_key": "Ensalada_Puerro_Inmunidad",
+    "name": "Ensalada de Puerro \"Inmunidad\"",
+    "category": "Ensaladas",
+    "pot_size": 15,
+    "base_power": 2845,
+    "ingredients": [
+      {
+        "slug": "puerro",
+        "name": "Puerro Grueso",
+        "quantity": 10
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 5
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2013_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Puerro_Inmunidad"
+  },
+  {
+    "recipe_key": "Ensalada_Mozzarella_Leche_Mumu",
+    "name": "Ensalada con Mozzarella de Leche Mu-mu",
+    "category": "Ensaladas",
+    "pot_size": 23,
+    "base_power": 2942,
+    "ingredients": [
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 12
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 6
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 5
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2009.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Mozzarella_Leche_Mumu"
+  },
+  {
+    "recipe_key": "Ensaladon_Fuerza_Bruta",
+    "name": "Ensaladón \"Fuerza Bruta\"",
+    "category": "Ensaladas",
+    "pot_size": 23,
+    "base_power": 3046,
+    "ingredients": [
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 9
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 6
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 5
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 3
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2006_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensaladon_Fuerza_Bruta"
+  },
+  {
+    "recipe_key": "Ensalada_Tofu_Velo_Agua",
+    "name": "Ensalada de Tofu \"Velo Agua\"",
+    "category": "Ensaladas",
+    "pot_size": 24,
+    "base_power": 3113,
+    "ingredients": [
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 15
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2005_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Tofu_Velo_Agua"
+  },
+  {
+    "recipe_key": "Ensalada_Carne_Cacao_Respondon",
+    "name": "Ensalada de Carne al Cacao \"Respondón\"",
+    "category": "Ensaladas",
+    "pot_size": 23,
+    "base_power": 3665,
+    "ingredients": [
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 14
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2010.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Carne_Cacao_Respondon"
+  },
+  {
+    "recipe_key": "Ensalada_Patata_Gula",
+    "name": "Ensalada de Patata \"Gula\"",
+    "category": "Ensaladas",
+    "pot_size": 36,
+    "base_power": 5040,
+    "ingredients": [
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 14
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 9
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 7
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 6
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2004_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Patata_Gula"
+  },
+  {
+    "recipe_key": "Ensalada_Jengibre_Sofoco",
+    "name": "Ensalada de Jengibre \"Sofoco\"",
+    "category": "Ensaladas",
+    "pot_size": 35,
+    "base_power": 5225,
+    "ingredients": [
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 17
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 10
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2011_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Jengibre_Sofoco"
+  },
+  {
+    "recipe_key": "Ensalada_Setas_Espora",
+    "name": "Ensalada de Setas \"Espora\"",
+    "category": "Ensaladas",
+    "pot_size": 33,
+    "base_power": 5859,
+    "ingredients": [
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 17
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 8
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2002.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Setas_Espora"
+  },
+  {
+    "recipe_key": "Ensalada_Aguacate_Armadura_Fragil",
+    "name": "Ensalada de Aguacate \"Armadura Frágil\"",
+    "category": "Ensaladas",
+    "pot_size": 42,
+    "base_power": 7125,
+    "ingredients": [
+      {
+        "slug": "aguacate",
+        "name": "Aguacate",
+        "quantity": 14
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 18
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 10
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2024_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Aguacate_Armadura_Fragil"
+  },
+  {
+    "recipe_key": "Ensalada_Fruta_Paz_Mental",
+    "name": "Ensalada de Fruta \"Paz Mental\"",
+    "category": "Ensaladas",
+    "pot_size": 49,
+    "base_power": 7675,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 21
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 16
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2018_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Fruta_Paz_Mental"
+  },
+  {
+    "recipe_key": "Ensalada_Cola_Slowpoke_Pimienta",
+    "name": "Ensalada de Cola de Slowpoke a la Pimienta",
+    "category": "Ensaladas",
+    "pot_size": 35,
+    "base_power": 8169,
+    "ingredients": [
+      {
+        "slug": "cola",
+        "name": "Cola de Slowpoke",
+        "quantity": 10
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 10
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 15
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2001_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Cola_Slowpoke_Pimienta"
+  },
+  {
+    "recipe_key": "Ensalada_Tajo_Cruzado",
+    "name": "Ensalada \"Tajo Cruzado\"",
+    "category": "Ensaladas",
+    "pot_size": 56,
+    "base_power": 8755,
+    "ingredients": [
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 20
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 15
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 11
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 10
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2020_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Tajo_Cruzado"
+  },
+  {
+    "recipe_key": "Ensalada_Verdegal",
+    "name": "Ensalada Verdegal",
+    "category": "Ensaladas",
+    "pot_size": 62,
+    "base_power": 11393,
+    "ingredients": [
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 22
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 17
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 14
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2017_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Verdegal"
+  },
+  {
+    "recipe_key": "Ensalada_Ninja",
+    "name": "Ensalada Ninja",
+    "category": "Ensaladas",
+    "pot_size": 57,
+    "base_power": 11659,
+    "ingredients": [
+      {
+        "slug": "puerro",
+        "name": "Puerro Grueso",
+        "quantity": 15
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 19
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 12
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 11
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2015_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Ninja"
+  },
+  {
+    "recipe_key": "Corona_Ensalada_Tormenta_Floral",
+    "name": "Corona de Ensalada \"Tormenta Floral\"",
+    "category": "Ensaladas",
+    "pot_size": 69,
+    "base_power": 11811,
+    "ingredients": [
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 25
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 17
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 15
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2022_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Corona_Ensalada_Tormenta_Floral"
+  },
+  {
+    "recipe_key": "Ensalada_Alino_Yogur_Acido_Malico",
+    "name": "Ensalada con Aliño de Yogur \"Ácido Málico\"",
+    "category": "Ensaladas",
+    "pot_size": 104,
+    "base_power": 19293,
+    "ingredients": [
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 35
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 28
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 23
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 18
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2023_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Alino_Yogur_Acido_Malico"
+  },
+  {
+    "recipe_key": "Ensalada_Alino_Cafe_Competitivo",
+    "name": "Ensalada con Aliño de Café \"Competitivo\"",
+    "category": "Ensaladas",
+    "pot_size": 100,
+    "base_power": 20218,
+    "ingredients": [
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 28
+      },
+      {
+        "slug": "fiambre",
+        "name": "Fiambre Vegetariano",
+        "quantity": 28
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 22
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 22
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2021_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Ensalada_Alino_Cafe_Competitivo"
+  },
+  {
+    "recipe_key": "Nachos_Guacamole_Terratemblor",
+    "name": "Nachos con Guacamole \"Terratemblor\"",
+    "category": "Ensaladas",
+    "pot_size": 105,
+    "base_power": 25162,
+    "ingredients": [
+      {
+        "slug": "aguacate",
+        "name": "Aguacate",
+        "quantity": 28
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 25
+      },
+      {
+        "slug": "hierba",
+        "name": "Hierba Picante",
+        "quantity": 30
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 22
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2025_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Nachos_Guacamole_Terratemblor"
+  },
+  {
+    "recipe_key": "Verduras_Vapor_Escaldar",
+    "name": "Verduras al Vapor \"Escaldar\"",
+    "category": "Ensaladas",
+    "pot_size": 95,
+    "base_power": 25356,
+    "ingredients": [
+      {
+        "slug": "calabaza",
+        "name": "Calabaza Suculenta",
+        "quantity": 20
+      },
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 30
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 18
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 27
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2026_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Verduras_Vapor_Escaldar"
+  },
+  {
+    "recipe_key": "Burrito_Vegetal_Hierba_Lazo",
+    "name": "Burrito Vegetal \"Hierba Lazo\"",
+    "category": "Ensaladas",
+    "pot_size": 121,
+    "base_power": 26350,
+    "ingredients": [
+      {
+        "slug": "frutos",
+        "name": "Frutos Secos de Picoteo",
+        "quantity": 30
+      },
+      {
+        "slug": "aguacate",
+        "name": "Aguacate",
+        "quantity": 22
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 36
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 33
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_2027_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Burrito_Vegetal_Hierba_Lazo"
+  },
+  {
+    "recipe_key": "Leche_Mumu_Caliente",
+    "name": "Leche Mu-mu Caliente",
+    "category": "Postres",
+    "pot_size": 7,
+    "base_power": 814,
+    "ingredients": [
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3011_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Leche_Mumu_Caliente"
+  },
+  {
+    "recipe_key": "Zumo_Manzana_Selecta",
+    "name": "Zumo de Manzana Selecta",
+    "category": "Postres",
+    "pot_size": 8,
+    "base_power": 855,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3003_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Zumo_Manzana_Selecta"
+  },
+  {
+    "recipe_key": "Refresco_Casero",
+    "name": "Refresco Casero",
+    "category": "Postres",
+    "pot_size": 9,
+    "base_power": 1079,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3004_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Refresco_Casero"
+  },
+  {
+    "recipe_key": "Tarta_Manzana_Deseo",
+    "name": "Tarta de Manzana \"Deseo\"",
+    "category": "Postres",
+    "pot_size": 16,
+    "base_power": 1748,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 12
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 4
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3008.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Tarta_Manzana_Deseo"
+  },
+  {
+    "recipe_key": "Boniatos_Peluche",
+    "name": "Boniatos \"Peluche\"",
+    "category": "Postres",
+    "pot_size": 14,
+    "base_power": 1907,
+    "ingredients": [
+      {
+        "slug": "patata",
+        "name": "Patata",
+        "quantity": 9
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 5
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3001_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Boniatos_Peluche"
+  },
+  {
+    "recipe_key": "Te_Jengibre_Ascuas",
+    "name": "Té de Jengibre \"Ascuas\"",
+    "category": "Postres",
+    "pot_size": 16,
+    "base_power": 1913,
+    "ingredients": [
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 9
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3005.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Te_Jengibre_Ascuas"
+  },
+  {
+    "recipe_key": "Bizcocho_Soja_Liviano",
+    "name": "Bizcocho de Soja \"Liviano\"",
+    "category": "Postres",
+    "pot_size": 15,
+    "base_power": 1924,
+    "ingredients": [
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 8
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3012_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Bizcocho_Soja_Liviano"
+  },
+  {
+    "recipe_key": "Zumo_Verduras_Acerrimo",
+    "name": "Zumo de Verduras \"Acérrimo\"",
+    "category": "Postres",
+    "pot_size": 16,
+    "base_power": 1924,
+    "ingredients": [
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 9
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3014_1.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Zumo_Verduras_Acerrimo"
+  },
+  {
+    "recipe_key": "Malasada_Maxi",
+    "name": "Malasada Maxi",
+    "category": "Postres",
+    "pot_size": 23,
+    "base_power": 3015,
+    "ingredients": [
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 10
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 7
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 6
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3015.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Malasada_Maxi"
+  },
+  {
+    "recipe_key": "Batido_Proteinas_Entusiasmo",
+    "name": "Batido de Proteínas \"Entusiasmo\"",
+    "category": "Postres",
+    "pot_size": 23,
+    "base_power": 3263,
+    "ingredients": [
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 15
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3013.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Batido_Proteinas_Entusiasmo"
+  },
+  {
+    "recipe_key": "Tartaleta_Chocolate_Danza_Petalo",
+    "name": "Tartaleta de Chocolate \"Danza Pétalo\"",
+    "category": "Postres",
+    "pot_size": 22,
+    "base_power": 3314,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 11
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 11
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3019_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Tartaleta_Chocolate_Danza_Petalo"
+  },
+  {
+    "recipe_key": "Tarta_Chocolate_Dulce_Aroma",
+    "name": "Tarta de Chocolate \"Dulce Aroma\"",
+    "category": "Postres",
+    "pot_size": 24,
+    "base_power": 3378,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 9
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 8
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3010.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Tarta_Chocolate_Dulce_Aroma"
+  },
+  {
+    "recipe_key": "Batido_Beso_Amoroso",
+    "name": "Batido \"Beso Amoroso\"",
+    "category": "Postres",
+    "pot_size": 35,
+    "base_power": 4734,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 11
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 9
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 7
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 8
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3007_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Batido_Beso_Amoroso"
+  },
+  {
+    "recipe_key": "Galletas_Jengibre_Impasible",
+    "name": "Galletas de Jengibre \"Impasible\"",
+    "category": "Postres",
+    "pot_size": 35,
+    "base_power": 4921,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 14
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 12
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 5
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 4
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3002_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Galletas_Jengibre_Impasible"
+  },
+  {
+    "recipe_key": "Te_Reparador_Neroli",
+    "name": "Té Reparador de Neroli",
+    "category": "Postres",
+    "pot_size": 35,
+    "base_power": 5065,
+    "ingredients": [
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 11
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 15
+      },
+      {
+        "slug": "seta",
+        "name": "Seta Sabrosa",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3009_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Te_Reparador_Neroli"
+  },
+  {
+    "recipe_key": "Donuts_Soja_Potencia",
+    "name": "Dónuts de Soja \"Potencia\"",
+    "category": "Postres",
+    "pot_size": 35,
+    "base_power": 5547,
+    "ingredients": [
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 12
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 16
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3016_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Donuts_Soja_Potencia"
+  },
+  {
+    "recipe_key": "Palomitas_Explosion",
+    "name": "Palomitas \"Explosión\"",
+    "category": "Postres",
+    "pot_size": 36,
+    "base_power": 6048,
+    "ingredients": [
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 15
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 14
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 7
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3017_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Palomitas_Explosion"
+  },
+  {
+    "recipe_key": "Gelatina_Cafe_Madrugar",
+    "name": "Gelatina de Café \"Madrugar\"",
+    "category": "Postres",
+    "pot_size": 42,
+    "base_power": 6793,
+    "ingredients": [
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 16
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 14
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3021_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Gelatina_Cafe_Madrugar"
+  },
+  {
+    "recipe_key": "Tiramisu_Maiz_Rompemoldes",
+    "name": "Tiramisú de Maíz \"Rompemoldes\"",
+    "category": "Postres",
+    "pot_size": 40,
+    "base_power": 7125,
+    "ingredients": [
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 14
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 14
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3023_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Tiramisu_Maiz_Rompemoldes"
+  },
+  {
+    "recipe_key": "Flan_Frutas_Jigglypuff",
+    "name": "Flan con Frutas de Jigglypuff",
+    "category": "Postres",
+    "pot_size": 55,
+    "base_power": 7594,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 20
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 15
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 10
+      },
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 10
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3006_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Flan_Frutas_Jigglypuff"
+  },
+  {
+    "recipe_key": "Batido_Ciclon_Hojas",
+    "name": "Batido \"Ciclón de Hojas\"",
+    "category": "Postres",
+    "pot_size": 48,
+    "base_power": 8165,
+    "ingredients": [
+      {
+        "slug": "aguacate",
+        "name": "Aguacate",
+        "quantity": 18
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 16
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 14
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3026_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Batido_Ciclon_Hojas"
+  },
+  {
+    "recipe_key": "Panecillos_Maiz_Hora_Te",
+    "name": "Panecillos de Maíz \"Hora del Té\"",
+    "category": "Postres",
+    "pot_size": 67,
+    "base_power": 10925,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 20
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 20
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 18
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 9
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3018_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Panecillos_Maiz_Hora_Te"
+  },
+  {
+    "recipe_key": "Macarons_Don_Floral",
+    "name": "Macarons \"Don Floral\"",
+    "category": "Postres",
+    "pot_size": 77,
+    "base_power": 13834,
+    "ingredients": [
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 25
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 25
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 17
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 10
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3020_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Macarons_Don_Floral"
+  },
+  {
+    "recipe_key": "Cola_Especiada_Chispa",
+    "name": "Cola Especiada \"Chispa\"",
+    "category": "Postres",
+    "pot_size": 87,
+    "base_power": 17494,
+    "ingredients": [
+      {
+        "slug": "manzana",
+        "name": "Manzana Selecta",
+        "quantity": 35
+      },
+      {
+        "slug": "jengibre",
+        "name": "Jengibre",
+        "quantity": 20
+      },
+      {
+        "slug": "puerro",
+        "name": "Puerro Grueso",
+        "quantity": 20
+      },
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 12
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3022_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Cola_Especiada_Chispa"
+  },
+  {
+    "recipe_key": "Bizcocho_Enrollado_Cola_Slowpoke",
+    "name": "Bizcocho Enrollado Cola de Slowpoke",
+    "category": "Postres",
+    "pot_size": 91,
+    "base_power": 19846,
+    "ingredients": [
+      {
+        "slug": "frutos",
+        "name": "Frutos Secos de Picoteo",
+        "quantity": 26
+      },
+      {
+        "slug": "cola",
+        "name": "Cola de Slowpoke",
+        "quantity": 10
+      },
+      {
+        "slug": "soja",
+        "name": "Soja Verdegal",
+        "quantity": 22
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 33
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3028_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Bizcocho_Enrollado_Cola_Slowpoke"
+  },
+  {
+    "recipe_key": "Petisu_Clodsire",
+    "name": "Petisú Clodsire",
+    "category": "Postres",
+    "pot_size": 102,
+    "base_power": 20885,
+    "ingredients": [
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 30
+      },
+      {
+        "slug": "leche",
+        "name": "Leche Mu-mu",
+        "quantity": 26
+      },
+      {
+        "slug": "cafe",
+        "name": "Café Estimulante",
+        "quantity": 24
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 22
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3024_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Petisu_Clodsire"
+  },
+  {
+    "recipe_key": "Tortitas_Cara_Susto",
+    "name": "Tortitas \"Cara Susto\"",
+    "category": "Postres",
+    "pot_size": 103,
+    "base_power": 24354,
+    "ingredients": [
+      {
+        "slug": "calabaza",
+        "name": "Calabaza Suculenta",
+        "quantity": 18
+      },
+      {
+        "slug": "huevo",
+        "name": "Huevo Selecto",
+        "quantity": 24
+      },
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 32
+      },
+      {
+        "slug": "tomate",
+        "name": "Siestomate",
+        "quantity": 29
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3025_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Tortitas_Cara_Susto"
+  },
+  {
+    "recipe_key": "Gofres_Chocolate_Recogemiel",
+    "name": "Gofres de Chocolate \"Recogemiel\"",
+    "category": "Postres",
+    "pot_size": 115,
+    "base_power": 25484,
+    "ingredients": [
+      {
+        "slug": "miel",
+        "name": "Miel",
+        "quantity": 38
+      },
+      {
+        "slug": "maiz",
+        "name": "Maíz Verdegal",
+        "quantity": 28
+      },
+      {
+        "slug": "aceite",
+        "name": "Aceite Puro",
+        "quantity": 28
+      },
+      {
+        "slug": "cacao",
+        "name": "Cacao Relajante",
+        "quantity": 21
+      }
+    ],
+    "recipe_image_url": "https://www.pokexperto.net/pokemonsleep/objetos/cooking_food_3027_0.png",
+    "source_url": "https://www.pokexperto.net/index2.php?seccion=pokemonsleep/receta&plato=Gofres_Chocolate_Recogemiel"
+  }
+]

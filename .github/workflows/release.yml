@@ -1,0 +1,55 @@
+name: Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build Windows packages
+        shell: powershell
+        run: |
+          $compilerDirectory = 'C:\Program Files (x86)\Inno Setup 6'
+          $compiler = Join-Path $compilerDirectory 'ISCC.exe'
+          if (-not (Test-Path $compiler)) {
+            throw 'Inno Setup compiler was not installed.'
+          }
+          $env:PATH = "$compilerDirectory;$env:PATH"
+          $env:APP_VERSION = $env:GITHUB_REF_NAME.TrimStart('v')
+          $env:CI = 'true'
+          & .\build_windows.bat
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          if (-not (Test-Path '.\dist\PokemonSleep-Setup.exe')) {
+            throw 'The Windows installer was not generated.'
+          }
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: powershell
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            .\dist\PokemonSleep-Setup.exe `
+            .\dist\PokemonSleep-Windows.zip `
+            --title "Pokémon Sleep $env:GITHUB_REF_NAME" `
+            --generate-notes
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
